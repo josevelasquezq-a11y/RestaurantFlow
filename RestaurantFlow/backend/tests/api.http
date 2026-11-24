@@ -1,0 +1,164 @@
+### =====================================================================
+### RestaurantFlow – Pruebas manuales del backend (REST Client de VS Code)
+### Requisito: backend en ejecución →  cd backend  y  npm run dev
+### Credenciales de prueba: docs/USUARIOS_PRUEBA.md
+### Haga clic en "Send Request" sobre cada petición, en orden.
+### =====================================================================
+
+@base = http://localhost:4000/api
+
+### 1. Estado del servidor y de la base de datos (endpoint técnico del Laboratorio 14)
+GET {{base}}/health
+
+### 2. Ruta inexistente → 404 NO_ENCONTRADO
+GET {{base}}/ruta-que-no-existe
+
+### 3. E-01 · Iniciar sesión (guarda el token en {{token}})
+# @name login
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{ "username": "admin", "password": "Resto2026" }
+
+###
+@token = {{login.response.body.token}}
+
+### 4. E-01 · Contraseña incorrecta → 401 CREDENCIALES_INVALIDAS (suma un intento fallido)
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{ "username": "mesero1", "password": "clave-incorrecta" }
+
+### 5. E-01 · Usuario inactivo → 401 CREDENCIALES_INVALIDAS (mismo mensaje)
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{ "username": "cajero2", "password": "Resto2026" }
+
+### 6. E-01 · Falta la contraseña → 400 VALIDACION
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{ "username": "admin" }
+
+### 7. E-02 · Cerrar sesión sin token → 401 SESION_EXPIRADA
+POST {{base}}/auth/logout
+
+### 8. E-02 · Cerrar sesión con el token de la petición 3 → 200
+POST {{base}}/auth/logout
+Authorization: Bearer {{token}}
+
+### 9. E-02 · Repetir con el mismo token → 401 SESION_EXPIRADA (el token quedó invalidado)
+POST {{base}}/auth/logout
+Authorization: Bearer {{token}}
+
+### =====================================================================
+### Proceso 1. Pedidos (primer corte, sin PIN) y consulta de mesas
+### Requisito: proyecto_db recién cargada con schema.sql y seed.sql.
+### mesero1 tiene los pedidos 1, 3 y 5; mesero2, los pedidos 2, 4 y 6.
+### =====================================================================
+
+### 10. Iniciar sesión como mesero1 (guarda el token en {{tokenMesero}})
+# @name loginMesero
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{ "username": "mesero1", "password": "Resto2026" }
+
+###
+@tokenMesero = {{loginMesero.response.body.token}}
+
+### 11. E-07 · Mesas libres
+GET {{base}}/mesas?estado=libre
+Authorization: Bearer {{tokenMesero}}
+
+### 12. E-10 · Productos activos de la categoría fondos
+GET {{base}}/productos?categoria=fondos&activo=true
+Authorization: Bearer {{tokenMesero}}
+
+### 13. E-11 · Mis pedidos abiertos (el mesero solo ve los suyos)
+GET {{base}}/pedidos?estado=abierto
+Authorization: Bearer {{tokenMesero}}
+
+### 14. E-12 · Detalle de un pedido propio
+GET {{base}}/pedidos/1
+Authorization: Bearer {{tokenMesero}}
+
+### 15. E-12 · Pedido de otro mesero → 403 ACCESO_DENEGADO
+GET {{base}}/pedidos/2
+Authorization: Bearer {{tokenMesero}}
+
+### 16. E-13 · Nueva comanda en la mesa 1 (guarda el id en {{pedidoId}})
+# @name nuevoPedido
+POST {{base}}/pedidos
+Authorization: Bearer {{tokenMesero}}
+Content-Type: application/json
+
+{
+  "mesa_id": 1,
+  "detalles": [
+    { "producto_id": 2, "cantidad": 2, "observacion": "Término medio" },
+    { "producto_id": 6, "cantidad": 2, "observacion": null }
+  ]
+}
+
+###
+@pedidoId = {{nuevoPedido.response.body.id}}
+@detalleId = {{nuevoPedido.response.body.detalles[0].id}}
+
+### 17. E-13 · Misma mesa otra vez → 409 MESA_CON_PEDIDO
+POST {{base}}/pedidos
+Authorization: Bearer {{tokenMesero}}
+Content-Type: application/json
+
+{ "mesa_id": 1, "detalles": [ { "producto_id": 7, "cantidad": 1 } ] }
+
+### 18. E-13 · Mesa reservada → 409 MESA_RESERVADA
+POST {{base}}/pedidos
+Authorization: Bearer {{tokenMesero}}
+Content-Type: application/json
+
+{ "mesa_id": 4, "detalles": [ { "producto_id": 7, "cantidad": 1 } ] }
+
+### 19. E-13 · Sin productos → 400 VALIDACION
+POST {{base}}/pedidos
+Authorization: Bearer {{tokenMesero}}
+Content-Type: application/json
+
+{ "mesa_id": 5, "detalles": [] }
+
+### 20. E-15 · Modificar una línea en registrado
+PATCH {{base}}/detalles-pedido/{{detalleId}}
+Authorization: Bearer {{tokenMesero}}
+Content-Type: application/json
+
+{ "cantidad": 3, "observacion": "Sin cebolla" }
+
+### 21. E-18 · Enviar a cocina
+POST {{base}}/pedidos/{{pedidoId}}/envios-cocina
+Authorization: Bearer {{tokenMesero}}
+
+### 22. E-18 · Enviar otra vez → 409 SIN_PRODUCTOS_POR_ENVIAR
+POST {{base}}/pedidos/{{pedidoId}}/envios-cocina
+Authorization: Bearer {{tokenMesero}}
+
+### 23. E-15 · Modificar la línea ya enviada sin PIN → 400 VALIDACION (campo pin)
+PATCH {{base}}/detalles-pedido/{{detalleId}}
+Authorization: Bearer {{tokenMesero}}
+Content-Type: application/json
+
+{ "cantidad": 1 }
+
+### 24. E-14 · Agregar un producto al pedido enviado (sin PIN, D-19)
+POST {{base}}/pedidos/{{pedidoId}}/detalles
+Authorization: Bearer {{tokenMesero}}
+Content-Type: application/json
+
+{ "producto_id": 8, "cantidad": 1, "observacion": null }
+
+### 25. E-14 · Pedido cerrado → 409 PEDIDO_NO_ABIERTO
+POST {{base}}/pedidos/5/detalles
+Authorization: Bearer {{tokenMesero}}
+Content-Type: application/json
+
+{ "producto_id": 8, "cantidad": 1 }

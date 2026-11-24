@@ -1,0 +1,2253 @@
+{
+  "roles": [
+    {
+      "id": "rol-1",
+      "nombre": "administrador",
+      "descripcion": "Supervisión total, autorizaciones con PIN, ajustes de stock, conciliación de caja y gestión de usuarios."
+    },
+    {
+      "id": "rol-2",
+      "nombre": "cajero",
+      "descripcion": "Gestión de cuentas, pagos, aperturas y cierres de caja."
+    },
+    {
+      "id": "rol-3",
+      "nombre": "mesero",
+      "descripcion": "Registro y seguimiento de pedidos, mesas, entregas y reservas."
+    },
+    {
+      "id": "rol-4",
+      "nombre": "cocina_almacen",
+      "descripcion": "Preparación de pedidos y registro de ingreso de mercancía."
+    }
+  ],
+  "usuarios": [
+    {
+      "id": "usr-1",
+      "rol_id": "rol-1",
+      "nombre_completo": "Ana Torres",
+      "username": "admin",
+      "activo": true,
+      "tiene_pin": true,
+      "bloqueado_hasta": null,
+      "creado_en": "2026-11-01T08:00:00-05:00"
+    },
+    {
+      "id": "usr-2",
+      "rol_id": "rol-2",
+      "nombre_completo": "Luis Mendoza",
+      "username": "cajero1",
+      "activo": true,
+      "tiene_pin": true,
+      "bloqueado_hasta": null,
+      "creado_en": "2026-11-01T08:05:00-05:00"
+    },
+    {
+      "id": "usr-3",
+      "rol_id": "rol-2",
+      "nombre_completo": "María López",
+      "username": "cajero2",
+      "activo": false,
+      "tiene_pin": true,
+      "bloqueado_hasta": null,
+      "creado_en": "2026-11-01T08:10:00-05:00"
+    },
+    {
+      "id": "usr-4",
+      "rol_id": "rol-3",
+      "nombre_completo": "Carla Ruiz",
+      "username": "mesero1",
+      "activo": true,
+      "tiene_pin": false,
+      "bloqueado_hasta": null,
+      "creado_en": "2026-11-01T08:15:00-05:00"
+    },
+    {
+      "id": "usr-5",
+      "rol_id": "rol-3",
+      "nombre_completo": "Diego Vargas",
+      "username": "mesero2",
+      "activo": true,
+      "tiene_pin": false,
+      "bloqueado_hasta": null,
+      "creado_en": "2026-11-01T08:20:00-05:00"
+    },
+    {
+      "id": "usr-6",
+      "rol_id": "rol-4",
+      "nombre_completo": "Pedro Salas",
+      "username": "cocina1",
+      "activo": true,
+      "tiene_pin": false,
+      "bloqueado_hasta": null,
+      "creado_en": "2026-11-01T08:25:00-05:00"
+    }
+  ],
+  "mesas": [
+    {
+      "id": "mesa-1",
+      "numero": 1,
+      "capacidad": 2,
+      "estado": "libre"
+    },
+    {
+      "id": "mesa-2",
+      "numero": 2,
+      "capacidad": 4,
+      "estado": "ocupada"
+    },
+    {
+      "id": "mesa-3",
+      "numero": 3,
+      "capacidad": 4,
+      "estado": "ocupada"
+    },
+    {
+      "id": "mesa-4",
+      "numero": 4,
+      "capacidad": 6,
+      "estado": "reservada"
+    },
+    {
+      "id": "mesa-5",
+      "numero": 5,
+      "capacidad": 2,
+      "estado": "libre"
+    },
+    {
+      "id": "mesa-6",
+      "numero": 6,
+      "capacidad": 4,
+      "estado": "ocupada"
+    },
+    {
+      "id": "mesa-7",
+      "numero": 7,
+      "capacidad": 8,
+      "estado": "libre"
+    },
+    {
+      "id": "mesa-8",
+      "numero": 8,
+      "capacidad": 4,
+      "estado": "reservada"
+    },
+    {
+      "id": "mesa-9",
+      "numero": 9,
+      "capacidad": 2,
+      "estado": "libre"
+    },
+    {
+      "id": "mesa-10",
+      "numero": 10,
+      "capacidad": 4,
+      "estado": "ocupada"
+    }
+  ],
+  "productos": [
+    {
+      "id": "prod-1",
+      "nombre": "Ceviche Clásico",
+      "categoria": "entradas",
+      "precio": 28.0,
+      "activo": true
+    },
+    {
+      "id": "prod-2",
+      "nombre": "Lomo Saltado",
+      "categoria": "fondos",
+      "precio": 36.0,
+      "activo": true
+    },
+    {
+      "id": "prod-3",
+      "nombre": "Ají de Gallina",
+      "categoria": "fondos",
+      "precio": 32.0,
+      "activo": true
+    },
+    {
+      "id": "prod-4",
+      "nombre": "Arroz con Mariscos",
+      "categoria": "fondos",
+      "precio": 38.0,
+      "activo": true
+    },
+    {
+      "id": "prod-5",
+      "nombre": "Causa Limeña",
+      "categoria": "entradas",
+      "precio": 22.0,
+      "activo": true
+    },
+    {
+      "id": "prod-6",
+      "nombre": "Chicha Morada",
+      "categoria": "bebidas",
+      "precio": 8.0,
+      "activo": true
+    },
+    {
+      "id": "prod-7",
+      "nombre": "Inca Kola",
+      "categoria": "bebidas",
+      "precio": 6.0,
+      "activo": true
+    },
+    {
+      "id": "prod-8",
+      "nombre": "Suspiro Limeño",
+      "categoria": "postres",
+      "precio": 16.0,
+      "activo": true
+    },
+    {
+      "id": "prod-9",
+      "nombre": "Papa a la Huancaína",
+      "categoria": "entradas",
+      "precio": 18.0,
+      "activo": true
+    },
+    {
+      "id": "prod-10",
+      "nombre": "Anticuchos",
+      "categoria": "entradas",
+      "precio": 24.0,
+      "activo": true
+    },
+    {
+      "id": "prod-11",
+      "nombre": "Pisco Sour",
+      "categoria": "bebidas",
+      "precio": 22.0,
+      "activo": true
+    },
+    {
+      "id": "prod-12",
+      "nombre": "Tiramisú",
+      "categoria": "postres",
+      "precio": 18.0,
+      "activo": true
+    }
+  ],
+  "insumos": [
+    {
+      "id": "ins-1",
+      "nombre": "Pescado fresco",
+      "unidad_medida": "kg",
+      "stock_actual": 17.8,
+      "stock_minimo": 5.0,
+      "activo": true
+    },
+    {
+      "id": "ins-2",
+      "nombre": "Carne de res",
+      "unidad_medida": "kg",
+      "stock_actual": 15.4,
+      "stock_minimo": 4.0,
+      "activo": true
+    },
+    {
+      "id": "ins-3",
+      "nombre": "Pollo",
+      "unidad_medida": "kg",
+      "stock_actual": 25.0,
+      "stock_minimo": 6.0,
+      "activo": true
+    },
+    {
+      "id": "ins-4",
+      "nombre": "Arroz",
+      "unidad_medida": "kg",
+      "stock_actual": 44.35,
+      "stock_minimo": 10.0,
+      "activo": true
+    },
+    {
+      "id": "ins-5",
+      "nombre": "Papa",
+      "unidad_medida": "kg",
+      "stock_actual": 49.15,
+      "stock_minimo": 8.0,
+      "activo": true
+    },
+    {
+      "id": "ins-6",
+      "nombre": "Limón",
+      "unidad_medida": "kg",
+      "stock_actual": 3.36,
+      "stock_minimo": 4.0,
+      "activo": true
+    },
+    {
+      "id": "ins-7",
+      "nombre": "Cebolla roja",
+      "unidad_medida": "kg",
+      "stock_actual": 22.8,
+      "stock_minimo": 3.0,
+      "activo": true
+    },
+    {
+      "id": "ins-8",
+      "nombre": "Ají amarillo",
+      "unidad_medida": "kg",
+      "stock_actual": 1.94,
+      "stock_minimo": 2.0,
+      "activo": true
+    },
+    {
+      "id": "ins-9",
+      "nombre": "Camarones",
+      "unidad_medida": "kg",
+      "stock_actual": 6.88,
+      "stock_minimo": 3.0,
+      "activo": true
+    },
+    {
+      "id": "ins-10",
+      "nombre": "Chicha morada (base)",
+      "unidad_medida": "l",
+      "stock_actual": 23.8,
+      "stock_minimo": 8.0,
+      "activo": true
+    },
+    {
+      "id": "ins-11",
+      "nombre": "Gaseosa Inca Kola 500 ml",
+      "unidad_medida": "unidad",
+      "stock_actual": 69.0,
+      "stock_minimo": 24.0,
+      "activo": true
+    },
+    {
+      "id": "ins-12",
+      "nombre": "Pisco quebranta",
+      "unidad_medida": "l",
+      "stock_actual": 4.88,
+      "stock_minimo": 1.0,
+      "activo": true
+    }
+  ],
+  "recetas": [
+    {
+      "id": "rct-1-1",
+      "producto_id": "prod-1",
+      "insumo_id": "ins-1",
+      "cantidad": 0.2
+    },
+    {
+      "id": "rct-1-6",
+      "producto_id": "prod-1",
+      "insumo_id": "ins-6",
+      "cantidad": 0.08
+    },
+    {
+      "id": "rct-1-7",
+      "producto_id": "prod-1",
+      "insumo_id": "ins-7",
+      "cantidad": 0.05
+    },
+    {
+      "id": "rct-1-8",
+      "producto_id": "prod-1",
+      "insumo_id": "ins-8",
+      "cantidad": 0.01
+    },
+    {
+      "id": "rct-2-2",
+      "producto_id": "prod-2",
+      "insumo_id": "ins-2",
+      "cantidad": 0.2
+    },
+    {
+      "id": "rct-2-4",
+      "producto_id": "prod-2",
+      "insumo_id": "ins-4",
+      "cantidad": 0.15
+    },
+    {
+      "id": "rct-2-5",
+      "producto_id": "prod-2",
+      "insumo_id": "ins-5",
+      "cantidad": 0.2
+    },
+    {
+      "id": "rct-2-7",
+      "producto_id": "prod-2",
+      "insumo_id": "ins-7",
+      "cantidad": 0.05
+    },
+    {
+      "id": "rct-3-3",
+      "producto_id": "prod-3",
+      "insumo_id": "ins-3",
+      "cantidad": 0.15
+    },
+    {
+      "id": "rct-3-4",
+      "producto_id": "prod-3",
+      "insumo_id": "ins-4",
+      "cantidad": 0.15
+    },
+    {
+      "id": "rct-3-5",
+      "producto_id": "prod-3",
+      "insumo_id": "ins-5",
+      "cantidad": 0.1
+    },
+    {
+      "id": "rct-3-8",
+      "producto_id": "prod-3",
+      "insumo_id": "ins-8",
+      "cantidad": 0.03
+    },
+    {
+      "id": "rct-4-4",
+      "producto_id": "prod-4",
+      "insumo_id": "ins-4",
+      "cantidad": 0.2
+    },
+    {
+      "id": "rct-4-8",
+      "producto_id": "prod-4",
+      "insumo_id": "ins-8",
+      "cantidad": 0.02
+    },
+    {
+      "id": "rct-4-9",
+      "producto_id": "prod-4",
+      "insumo_id": "ins-9",
+      "cantidad": 0.12
+    },
+    {
+      "id": "rct-5-3",
+      "producto_id": "prod-5",
+      "insumo_id": "ins-3",
+      "cantidad": 0.05
+    },
+    {
+      "id": "rct-5-5",
+      "producto_id": "prod-5",
+      "insumo_id": "ins-5",
+      "cantidad": 0.2
+    },
+    {
+      "id": "rct-5-6",
+      "producto_id": "prod-5",
+      "insumo_id": "ins-6",
+      "cantidad": 0.02
+    },
+    {
+      "id": "rct-5-8",
+      "producto_id": "prod-5",
+      "insumo_id": "ins-8",
+      "cantidad": 0.02
+    },
+    {
+      "id": "rct-6-10",
+      "producto_id": "prod-6",
+      "insumo_id": "ins-10",
+      "cantidad": 0.3
+    },
+    {
+      "id": "rct-7-11",
+      "producto_id": "prod-7",
+      "insumo_id": "ins-11",
+      "cantidad": 1.0
+    },
+    {
+      "id": "rct-9-5",
+      "producto_id": "prod-9",
+      "insumo_id": "ins-5",
+      "cantidad": 0.25
+    },
+    {
+      "id": "rct-9-8",
+      "producto_id": "prod-9",
+      "insumo_id": "ins-8",
+      "cantidad": 0.03
+    },
+    {
+      "id": "rct-10-2",
+      "producto_id": "prod-10",
+      "insumo_id": "ins-2",
+      "cantidad": 0.18
+    },
+    {
+      "id": "rct-10-5",
+      "producto_id": "prod-10",
+      "insumo_id": "ins-5",
+      "cantidad": 0.1
+    },
+    {
+      "id": "rct-10-8",
+      "producto_id": "prod-10",
+      "insumo_id": "ins-8",
+      "cantidad": 0.02
+    },
+    {
+      "id": "rct-11-6",
+      "producto_id": "prod-11",
+      "insumo_id": "ins-6",
+      "cantidad": 0.03
+    },
+    {
+      "id": "rct-11-12",
+      "producto_id": "prod-11",
+      "insumo_id": "ins-12",
+      "cantidad": 0.06
+    }
+  ],
+  "pedidos": [
+    {
+      "id": "ped-1",
+      "mesa_id": "mesa-2",
+      "mesero_id": "usr-4",
+      "estado": "abierto",
+      "enviado_en": "2026-11-10T12:16:00-05:00",
+      "cerrado_en": null,
+      "creado_en": "2026-11-10T12:15:00-05:00"
+    },
+    {
+      "id": "ped-2",
+      "mesa_id": "mesa-3",
+      "mesero_id": "usr-5",
+      "estado": "abierto",
+      "enviado_en": "2026-11-10T12:23:00-05:00",
+      "cerrado_en": null,
+      "creado_en": "2026-11-10T12:22:00-05:00"
+    },
+    {
+      "id": "ped-3",
+      "mesa_id": "mesa-6",
+      "mesero_id": "usr-4",
+      "estado": "abierto",
+      "enviado_en": null,
+      "cerrado_en": null,
+      "creado_en": "2026-11-10T12:30:00-05:00"
+    },
+    {
+      "id": "ped-4",
+      "mesa_id": "mesa-10",
+      "mesero_id": "usr-5",
+      "estado": "abierto",
+      "enviado_en": "2026-11-10T12:06:00-05:00",
+      "cerrado_en": null,
+      "creado_en": "2026-11-10T12:05:00-05:00"
+    },
+    {
+      "id": "ped-5",
+      "mesa_id": "mesa-5",
+      "mesero_id": "usr-4",
+      "estado": "cerrado",
+      "enviado_en": "2026-11-10T11:31:00-05:00",
+      "cerrado_en": "2026-11-10T12:08:00-05:00",
+      "creado_en": "2026-11-10T11:30:00-05:00"
+    },
+    {
+      "id": "ped-6",
+      "mesa_id": "mesa-7",
+      "mesero_id": "usr-5",
+      "estado": "cerrado",
+      "enviado_en": "2026-11-10T11:41:00-05:00",
+      "cerrado_en": "2026-11-10T12:20:00-05:00",
+      "creado_en": "2026-11-10T11:40:00-05:00"
+    }
+  ],
+  "detalles-pedido": [
+    {
+      "id": "det-1",
+      "pedido_id": "ped-1",
+      "producto_id": "prod-1",
+      "cantidad": 2,
+      "precio_unitario": 28.0,
+      "observacion": "Sin cebolla",
+      "estado": "listo",
+      "enviado_en": "2026-11-10T12:16:00-05:00",
+      "listo_en": "2026-11-10T12:28:00-05:00",
+      "entregado_en": null,
+      "creado_en": "2026-11-10T12:15:00-05:00"
+    },
+    {
+      "id": "det-2",
+      "pedido_id": "ped-1",
+      "producto_id": "prod-2",
+      "cantidad": 1,
+      "precio_unitario": 36.0,
+      "observacion": null,
+      "estado": "en_preparacion",
+      "enviado_en": "2026-11-10T12:16:00-05:00",
+      "listo_en": null,
+      "entregado_en": null,
+      "creado_en": "2026-11-10T12:15:00-05:00"
+    },
+    {
+      "id": "det-3",
+      "pedido_id": "ped-1",
+      "producto_id": "prod-6",
+      "cantidad": 2,
+      "precio_unitario": 8.0,
+      "observacion": null,
+      "estado": "entregado",
+      "enviado_en": "2026-11-10T12:16:00-05:00",
+      "listo_en": "2026-11-10T12:18:00-05:00",
+      "entregado_en": "2026-11-10T12:20:00-05:00",
+      "creado_en": "2026-11-10T12:15:00-05:00"
+    },
+    {
+      "id": "det-4",
+      "pedido_id": "ped-2",
+      "producto_id": "prod-3",
+      "cantidad": 2,
+      "precio_unitario": 32.0,
+      "observacion": null,
+      "estado": "en_preparacion",
+      "enviado_en": "2026-11-10T12:23:00-05:00",
+      "listo_en": null,
+      "entregado_en": null,
+      "creado_en": "2026-11-10T12:22:00-05:00"
+    },
+    {
+      "id": "det-5",
+      "pedido_id": "ped-2",
+      "producto_id": "prod-5",
+      "cantidad": 1,
+      "precio_unitario": 22.0,
+      "observacion": null,
+      "estado": "listo",
+      "enviado_en": "2026-11-10T12:23:00-05:00",
+      "listo_en": "2026-11-10T12:35:00-05:00",
+      "entregado_en": null,
+      "creado_en": "2026-11-10T12:22:00-05:00"
+    },
+    {
+      "id": "det-6",
+      "pedido_id": "ped-2",
+      "producto_id": "prod-7",
+      "cantidad": 2,
+      "precio_unitario": 6.0,
+      "observacion": null,
+      "estado": "entregado",
+      "enviado_en": "2026-11-10T12:23:00-05:00",
+      "listo_en": "2026-11-10T12:24:00-05:00",
+      "entregado_en": "2026-11-10T12:25:00-05:00",
+      "creado_en": "2026-11-10T12:22:00-05:00"
+    },
+    {
+      "id": "det-7",
+      "pedido_id": "ped-3",
+      "producto_id": "prod-4",
+      "cantidad": 1,
+      "precio_unitario": 38.0,
+      "observacion": "Extra ají",
+      "estado": "registrado",
+      "enviado_en": null,
+      "listo_en": null,
+      "entregado_en": null,
+      "creado_en": "2026-11-10T12:30:00-05:00"
+    },
+    {
+      "id": "det-8",
+      "pedido_id": "ped-3",
+      "producto_id": "prod-10",
+      "cantidad": 2,
+      "precio_unitario": 24.0,
+      "observacion": null,
+      "estado": "registrado",
+      "enviado_en": null,
+      "listo_en": null,
+      "entregado_en": null,
+      "creado_en": "2026-11-10T12:30:00-05:00"
+    },
+    {
+      "id": "det-9",
+      "pedido_id": "ped-4",
+      "producto_id": "prod-2",
+      "cantidad": 2,
+      "precio_unitario": 36.0,
+      "observacion": null,
+      "estado": "entregado",
+      "enviado_en": "2026-11-10T12:06:00-05:00",
+      "listo_en": "2026-11-10T12:25:00-05:00",
+      "entregado_en": "2026-11-10T12:27:00-05:00",
+      "creado_en": "2026-11-10T12:05:00-05:00"
+    },
+    {
+      "id": "det-10",
+      "pedido_id": "ped-4",
+      "producto_id": "prod-8",
+      "cantidad": 2,
+      "precio_unitario": 16.0,
+      "observacion": null,
+      "estado": "listo",
+      "enviado_en": "2026-11-10T12:06:00-05:00",
+      "listo_en": "2026-11-10T12:40:00-05:00",
+      "entregado_en": null,
+      "creado_en": "2026-11-10T12:05:00-05:00"
+    },
+    {
+      "id": "det-11",
+      "pedido_id": "ped-4",
+      "producto_id": "prod-11",
+      "cantidad": 2,
+      "precio_unitario": 22.0,
+      "observacion": null,
+      "estado": "entregado",
+      "enviado_en": "2026-11-10T12:06:00-05:00",
+      "listo_en": "2026-11-10T12:10:00-05:00",
+      "entregado_en": "2026-11-10T12:12:00-05:00",
+      "creado_en": "2026-11-10T12:05:00-05:00"
+    },
+    {
+      "id": "det-12",
+      "pedido_id": "ped-5",
+      "producto_id": "prod-9",
+      "cantidad": 1,
+      "precio_unitario": 18.0,
+      "observacion": null,
+      "estado": "entregado",
+      "enviado_en": "2026-11-10T11:31:00-05:00",
+      "listo_en": "2026-11-10T11:40:00-05:00",
+      "entregado_en": "2026-11-10T11:42:00-05:00",
+      "creado_en": "2026-11-10T11:30:00-05:00"
+    },
+    {
+      "id": "det-13",
+      "pedido_id": "ped-5",
+      "producto_id": "prod-2",
+      "cantidad": 1,
+      "precio_unitario": 36.0,
+      "observacion": "Término medio",
+      "estado": "entregado",
+      "enviado_en": "2026-11-10T11:31:00-05:00",
+      "listo_en": "2026-11-10T11:50:00-05:00",
+      "entregado_en": "2026-11-10T11:52:00-05:00",
+      "creado_en": "2026-11-10T11:30:00-05:00"
+    },
+    {
+      "id": "det-14",
+      "pedido_id": "ped-5",
+      "producto_id": "prod-7",
+      "cantidad": 1,
+      "precio_unitario": 6.0,
+      "observacion": null,
+      "estado": "entregado",
+      "enviado_en": "2026-11-10T11:31:00-05:00",
+      "listo_en": "2026-11-10T11:32:00-05:00",
+      "entregado_en": "2026-11-10T11:33:00-05:00",
+      "creado_en": "2026-11-10T11:30:00-05:00"
+    },
+    {
+      "id": "det-15",
+      "pedido_id": "ped-6",
+      "producto_id": "prod-1",
+      "cantidad": 1,
+      "precio_unitario": 28.0,
+      "observacion": null,
+      "estado": "entregado",
+      "enviado_en": "2026-11-10T11:41:00-05:00",
+      "listo_en": "2026-11-10T11:55:00-05:00",
+      "entregado_en": "2026-11-10T11:57:00-05:00",
+      "creado_en": "2026-11-10T11:40:00-05:00"
+    },
+    {
+      "id": "det-16",
+      "pedido_id": "ped-6",
+      "producto_id": "prod-4",
+      "cantidad": 1,
+      "precio_unitario": 38.0,
+      "observacion": null,
+      "estado": "entregado",
+      "enviado_en": "2026-11-10T11:41:00-05:00",
+      "listo_en": "2026-11-10T12:00:00-05:00",
+      "entregado_en": "2026-11-10T12:02:00-05:00",
+      "creado_en": "2026-11-10T11:40:00-05:00"
+    },
+    {
+      "id": "det-17",
+      "pedido_id": "ped-6",
+      "producto_id": "prod-6",
+      "cantidad": 2,
+      "precio_unitario": 8.0,
+      "observacion": null,
+      "estado": "entregado",
+      "enviado_en": "2026-11-10T11:41:00-05:00",
+      "listo_en": "2026-11-10T11:43:00-05:00",
+      "entregado_en": "2026-11-10T11:45:00-05:00",
+      "creado_en": "2026-11-10T11:40:00-05:00"
+    }
+  ],
+  "cuentas": [
+    {
+      "id": "cta-1",
+      "pedido_id": "ped-1",
+      "tasa_impuesto": 18.0,
+      "descuento_monto": 0.0,
+      "descuento_motivo": null,
+      "descuento_autorizado_por_id": null,
+      "estado": "abierta",
+      "pagada_en": null
+    },
+    {
+      "id": "cta-2",
+      "pedido_id": "ped-2",
+      "tasa_impuesto": 18.0,
+      "descuento_monto": 0.0,
+      "descuento_motivo": null,
+      "descuento_autorizado_por_id": null,
+      "estado": "abierta",
+      "pagada_en": null
+    },
+    {
+      "id": "cta-3",
+      "pedido_id": "ped-3",
+      "tasa_impuesto": 18.0,
+      "descuento_monto": 0.0,
+      "descuento_motivo": null,
+      "descuento_autorizado_por_id": null,
+      "estado": "abierta",
+      "pagada_en": null
+    },
+    {
+      "id": "cta-4",
+      "pedido_id": "ped-4",
+      "tasa_impuesto": 18.0,
+      "descuento_monto": 0.0,
+      "descuento_motivo": null,
+      "descuento_autorizado_por_id": null,
+      "estado": "abierta",
+      "pagada_en": null
+    },
+    {
+      "id": "cta-5",
+      "pedido_id": "ped-5",
+      "tasa_impuesto": 18.0,
+      "descuento_monto": 0.0,
+      "descuento_motivo": null,
+      "descuento_autorizado_por_id": null,
+      "estado": "pagada",
+      "pagada_en": "2026-11-10T12:08:00-05:00"
+    },
+    {
+      "id": "cta-6",
+      "pedido_id": "ped-6",
+      "tasa_impuesto": 18.0,
+      "descuento_monto": 8.2,
+      "descuento_motivo": "Cumpleaños del cliente: 10 % de cortesía",
+      "descuento_autorizado_por_id": "usr-1",
+      "estado": "pagada",
+      "pagada_en": "2026-11-10T12:20:00-05:00"
+    }
+  ],
+  "pagos": [
+    {
+      "id": "pag-1",
+      "cuenta_id": "cta-4",
+      "turno_caja_id": "turno-5",
+      "metodo": "efectivo",
+      "monto": 50.0,
+      "propina": 0.0,
+      "referencia": null,
+      "fecha_hora": "2026-11-10T12:30:00-05:00",
+      "detalle_pedido_ids": []
+    },
+    {
+      "id": "pag-2",
+      "cuenta_id": "cta-4",
+      "turno_caja_id": "turno-5",
+      "metodo": "tarjeta",
+      "monto": 42.0,
+      "propina": 0.0,
+      "referencia": "POS-8821",
+      "fecha_hora": "2026-11-10T12:32:00-05:00",
+      "detalle_pedido_ids": []
+    },
+    {
+      "id": "pag-3",
+      "cuenta_id": "cta-5",
+      "turno_caja_id": "turno-5",
+      "metodo": "tarjeta",
+      "monto": 42.0,
+      "propina": 0.0,
+      "referencia": "POS-8810",
+      "fecha_hora": "2026-11-10T12:05:00-05:00",
+      "detalle_pedido_ids": [
+        "det-13",
+        "det-14"
+      ]
+    },
+    {
+      "id": "pag-4",
+      "cuenta_id": "cta-5",
+      "turno_caja_id": "turno-5",
+      "metodo": "efectivo",
+      "monto": 18.0,
+      "propina": 2.0,
+      "referencia": null,
+      "fecha_hora": "2026-11-10T12:08:00-05:00",
+      "detalle_pedido_ids": [
+        "det-12"
+      ]
+    },
+    {
+      "id": "pag-5",
+      "cuenta_id": "cta-6",
+      "turno_caja_id": "turno-5",
+      "metodo": "transferencia_qr",
+      "monto": 73.8,
+      "propina": 5.0,
+      "referencia": "QR-55102",
+      "fecha_hora": "2026-11-10T12:20:00-05:00",
+      "detalle_pedido_ids": []
+    }
+  ],
+  "proveedores": [
+    {
+      "id": "prov-1",
+      "nombre": "Carga de inventario inicial"
+    },
+    {
+      "id": "prov-2",
+      "nombre": "Abarrotes Lima Norte SAC"
+    },
+    {
+      "id": "prov-3",
+      "nombre": "Pescados del Pacífico SAC"
+    },
+    {
+      "id": "prov-4",
+      "nombre": "Distribuidora Andina SAC"
+    },
+    {
+      "id": "prov-5",
+      "nombre": "Bebidas del Sur SAC"
+    }
+  ],
+  "recepciones": [
+    {
+      "id": "recep-1",
+      "proveedor_id": "prov-1",
+      "tipo_documento": "remision",
+      "numero_documento": "INI-0001",
+      "fecha_recepcion": "2026-11-01",
+      "usuario_id": "usr-6",
+      "creado_en": "2026-11-01T09:00:00-05:00",
+      "detalles": [
+        {
+          "id": "drec-1",
+          "insumo_id": "ins-1",
+          "cantidad": 8.0,
+          "costo_unitario": 27.0
+        },
+        {
+          "id": "drec-2",
+          "insumo_id": "ins-2",
+          "cantidad": 10.0,
+          "costo_unitario": 32.0
+        },
+        {
+          "id": "drec-3",
+          "insumo_id": "ins-3",
+          "cantidad": 15.0,
+          "costo_unitario": 11.5
+        },
+        {
+          "id": "drec-4",
+          "insumo_id": "ins-4",
+          "cantidad": 20.0,
+          "costo_unitario": 3.1
+        },
+        {
+          "id": "drec-5",
+          "insumo_id": "ins-5",
+          "cantidad": 20.0,
+          "costo_unitario": 2.0
+        },
+        {
+          "id": "drec-6",
+          "insumo_id": "ins-6",
+          "cantidad": 4.0,
+          "costo_unitario": 4.5
+        },
+        {
+          "id": "drec-7",
+          "insumo_id": "ins-7",
+          "cantidad": 8.0,
+          "costo_unitario": 2.6
+        },
+        {
+          "id": "drec-8",
+          "insumo_id": "ins-8",
+          "cantidad": 1.0,
+          "costo_unitario": 9.0
+        },
+        {
+          "id": "drec-9",
+          "insumo_id": "ins-9",
+          "cantidad": 2.0,
+          "costo_unitario": 40.0
+        },
+        {
+          "id": "drec-10",
+          "insumo_id": "ins-10",
+          "cantidad": 15.0,
+          "costo_unitario": 6.0
+        },
+        {
+          "id": "drec-11",
+          "insumo_id": "ins-11",
+          "cantidad": 48.0,
+          "costo_unitario": 1.8
+        },
+        {
+          "id": "drec-12",
+          "insumo_id": "ins-12",
+          "cantidad": 3.0,
+          "costo_unitario": 38.0
+        }
+      ]
+    },
+    {
+      "id": "recep-2",
+      "proveedor_id": "prov-2",
+      "tipo_documento": "factura",
+      "numero_documento": "F003-0991",
+      "fecha_recepcion": "2026-11-08",
+      "usuario_id": "usr-6",
+      "creado_en": "2026-11-08T14:15:00-05:00",
+      "detalles": [
+        {
+          "id": "drec-13",
+          "insumo_id": "ins-5",
+          "cantidad": 30.0,
+          "costo_unitario": 2.1
+        },
+        {
+          "id": "drec-14",
+          "insumo_id": "ins-7",
+          "cantidad": 15.0,
+          "costo_unitario": 2.8
+        }
+      ]
+    },
+    {
+      "id": "recep-3",
+      "proveedor_id": "prov-3",
+      "tipo_documento": "factura",
+      "numero_documento": "F001-4582",
+      "fecha_recepcion": "2026-11-09",
+      "usuario_id": "usr-6",
+      "creado_en": "2026-11-09T09:30:00-05:00",
+      "detalles": [
+        {
+          "id": "drec-15",
+          "insumo_id": "ins-4",
+          "cantidad": 25.0,
+          "costo_unitario": 3.2
+        },
+        {
+          "id": "drec-16",
+          "insumo_id": "ins-9",
+          "cantidad": 5.0,
+          "costo_unitario": 42.0
+        },
+        {
+          "id": "drec-17",
+          "insumo_id": "ins-1",
+          "cantidad": 10.0,
+          "costo_unitario": 28.5
+        }
+      ]
+    },
+    {
+      "id": "recep-4",
+      "proveedor_id": "prov-4",
+      "tipo_documento": "factura",
+      "numero_documento": "F002-1207",
+      "fecha_recepcion": "2026-11-09",
+      "usuario_id": "usr-6",
+      "creado_en": "2026-11-09T10:15:00-05:00",
+      "detalles": [
+        {
+          "id": "drec-18",
+          "insumo_id": "ins-2",
+          "cantidad": 6.0,
+          "costo_unitario": 33.0
+        },
+        {
+          "id": "drec-19",
+          "insumo_id": "ins-3",
+          "cantidad": 10.0,
+          "costo_unitario": 11.8
+        },
+        {
+          "id": "drec-20",
+          "insumo_id": "ins-8",
+          "cantidad": 1.0,
+          "costo_unitario": 9.5
+        },
+        {
+          "id": "drec-21",
+          "insumo_id": "ins-12",
+          "cantidad": 2.0,
+          "costo_unitario": 39.0
+        }
+      ]
+    },
+    {
+      "id": "recep-5",
+      "proveedor_id": "prov-5",
+      "tipo_documento": "factura",
+      "numero_documento": "F004-0310",
+      "fecha_recepcion": "2026-11-10",
+      "usuario_id": "usr-6",
+      "creado_en": "2026-11-10T08:45:00-05:00",
+      "detalles": [
+        {
+          "id": "drec-22",
+          "insumo_id": "ins-11",
+          "cantidad": 24.0,
+          "costo_unitario": 1.85
+        },
+        {
+          "id": "drec-23",
+          "insumo_id": "ins-10",
+          "cantidad": 10.0,
+          "costo_unitario": 6.2
+        }
+      ]
+    }
+  ],
+  "movimientos-inventario": [
+    {
+      "id": "mov-1",
+      "insumo_id": "ins-1",
+      "tipo": "entrada",
+      "motivo": null,
+      "cantidad": 8.0,
+      "costo_unitario": 27.0,
+      "detalle_recepcion_id": "drec-1",
+      "detalle_pedido_id": null,
+      "usuario_id": "usr-6",
+      "autorizado_por_id": null,
+      "observacion": null,
+      "fecha_hora": "2026-11-01T09:00:00-05:00"
+    },
+    {
+      "id": "mov-2",
+      "insumo_id": "ins-2",
+      "tipo": "entrada",
+      "motivo": null,
+      "cantidad": 10.0,
+      "costo_unitario": 32.0,
+      "detalle_recepcion_id": "drec-2",
+      "detalle_pedido_id": null,
+      "usuario_id": "usr-6",
+      "autorizado_por_id": null,
+      "observacion": null,
+      "fecha_hora": "2026-11-01T09:00:00-05:00"
+    },
+    {
+      "id": "mov-3",
+      "insumo_id": "ins-3",
+      "tipo": "entrada",
+      "motivo": null,
+      "cantidad": 15.0,
+      "costo_unitario": 11.5,
+      "detalle_recepcion_id": "drec-3",
+      "detalle_pedido_id": null,
+      "usuario_id": "usr-6",
+      "autorizado_por_id": null,
+      "observacion": null,
+      "fecha_hora": "2026-11-01T09:00:00-05:00"
+    },
+    {
+      "id": "mov-4",
+      "insumo_id": "ins-4",
+      "tipo": "entrada",
+      "motivo": null,
+      "cantidad": 20.0,
+      "costo_unitario": 3.1,
+      "detalle_recepcion_id": "drec-4",
+      "detalle_pedido_id": null,
+      "usuario_id": "usr-6",
+      "autorizado_por_id": null,
+      "observacion": null,
+      "fecha_hora": "2026-11-01T09:00:00-05:00"
+    },
+    {
+      "id": "mov-5",
+      "insumo_id": "ins-5",
+      "tipo": "entrada",
+      "motivo": null,
+      "cantidad": 20.0,
+      "costo_unitario": 2.0,
+      "detalle_recepcion_id": "drec-5",
+      "detalle_pedido_id": null,
+      "usuario_id": "usr-6",
+      "autorizado_por_id": null,
+      "observacion": null,
+      "fecha_hora": "2026-11-01T09:00:00-05:00"
+    },
+    {
+      "id": "mov-6",
+      "insumo_id": "ins-6",
+      "tipo": "entrada",
+      "motivo": null,
+      "cantidad": 4.0,
+      "costo_unitario": 4.5,
+      "detalle_recepcion_id": "drec-6",
+      "detalle_pedido_id": null,
+      "usuario_id": "usr-6",
+      "autorizado_por_id": null,
+      "observacion": null,
+      "fecha_hora": "2026-11-01T09:00:00-05:00"
+    },
+    {
+      "id": "mov-7",
+      "insumo_id": "ins-7",
+      "tipo": "entrada",
+      "motivo": null,
+      "cantidad": 8.0,
+      "costo_unitario": 2.6,
+      "detalle_recepcion_id": "drec-7",
+      "detalle_pedido_id": null,
+      "usuario_id": "usr-6",
+      "autorizado_por_id": null,
+      "observacion": null,
+      "fecha_hora": "2026-11-01T09:00:00-05:00"
+    },
+    {
+      "id": "mov-8",
+      "insumo_id": "ins-8",
+      "tipo": "entrada",
+      "motivo": null,
+      "cantidad": 1.0,
+      "costo_unitario": 9.0,
+      "detalle_recepcion_id": "drec-8",
+      "detalle_pedido_id": null,
+      "usuario_id": "usr-6",
+      "autorizado_por_id": null,
+      "observacion": null,
+      "fecha_hora": "2026-11-01T09:00:00-05:00"
+    },
+    {
+      "id": "mov-9",
+      "insumo_id": "ins-9",
+      "tipo": "entrada",
+      "motivo": null,
+      "cantidad": 2.0,
+      "costo_unitario": 40.0,
+      "detalle_recepcion_id": "drec-9",
+      "detalle_pedido_id": null,
+      "usuario_id": "usr-6",
+      "autorizado_por_id": null,
+      "observacion": null,
+      "fecha_hora": "2026-11-01T09:00:00-05:00"
+    },
+    {
+      "id": "mov-10",
+      "insumo_id": "ins-10",
+      "tipo": "entrada",
+      "motivo": null,
+      "cantidad": 15.0,
+      "costo_unitario": 6.0,
+      "detalle_recepcion_id": "drec-10",
+      "detalle_pedido_id": null,
+      "usuario_id": "usr-6",
+      "autorizado_por_id": null,
+      "observacion": null,
+      "fecha_hora": "2026-11-01T09:00:00-05:00"
+    },
+    {
+      "id": "mov-11",
+      "insumo_id": "ins-11",
+      "tipo": "entrada",
+      "motivo": null,
+      "cantidad": 48.0,
+      "costo_unitario": 1.8,
+      "detalle_recepcion_id": "drec-11",
+      "detalle_pedido_id": null,
+      "usuario_id": "usr-6",
+      "autorizado_por_id": null,
+      "observacion": null,
+      "fecha_hora": "2026-11-01T09:00:00-05:00"
+    },
+    {
+      "id": "mov-12",
+      "insumo_id": "ins-12",
+      "tipo": "entrada",
+      "motivo": null,
+      "cantidad": 3.0,
+      "costo_unitario": 38.0,
+      "detalle_recepcion_id": "drec-12",
+      "detalle_pedido_id": null,
+      "usuario_id": "usr-6",
+      "autorizado_por_id": null,
+      "observacion": null,
+      "fecha_hora": "2026-11-01T09:00:00-05:00"
+    },
+    {
+      "id": "mov-13",
+      "insumo_id": "ins-5",
+      "tipo": "entrada",
+      "motivo": null,
+      "cantidad": 30.0,
+      "costo_unitario": 2.1,
+      "detalle_recepcion_id": "drec-13",
+      "detalle_pedido_id": null,
+      "usuario_id": "usr-6",
+      "autorizado_por_id": null,
+      "observacion": null,
+      "fecha_hora": "2026-11-08T14:15:00-05:00"
+    },
+    {
+      "id": "mov-14",
+      "insumo_id": "ins-7",
+      "tipo": "entrada",
+      "motivo": null,
+      "cantidad": 15.0,
+      "costo_unitario": 2.8,
+      "detalle_recepcion_id": "drec-14",
+      "detalle_pedido_id": null,
+      "usuario_id": "usr-6",
+      "autorizado_por_id": null,
+      "observacion": null,
+      "fecha_hora": "2026-11-08T14:15:00-05:00"
+    },
+    {
+      "id": "mov-15",
+      "insumo_id": "ins-4",
+      "tipo": "entrada",
+      "motivo": null,
+      "cantidad": 25.0,
+      "costo_unitario": 3.2,
+      "detalle_recepcion_id": "drec-15",
+      "detalle_pedido_id": null,
+      "usuario_id": "usr-6",
+      "autorizado_por_id": null,
+      "observacion": null,
+      "fecha_hora": "2026-11-09T09:30:00-05:00"
+    },
+    {
+      "id": "mov-16",
+      "insumo_id": "ins-9",
+      "tipo": "entrada",
+      "motivo": null,
+      "cantidad": 5.0,
+      "costo_unitario": 42.0,
+      "detalle_recepcion_id": "drec-16",
+      "detalle_pedido_id": null,
+      "usuario_id": "usr-6",
+      "autorizado_por_id": null,
+      "observacion": null,
+      "fecha_hora": "2026-11-09T09:30:00-05:00"
+    },
+    {
+      "id": "mov-17",
+      "insumo_id": "ins-1",
+      "tipo": "entrada",
+      "motivo": null,
+      "cantidad": 10.0,
+      "costo_unitario": 28.5,
+      "detalle_recepcion_id": "drec-17",
+      "detalle_pedido_id": null,
+      "usuario_id": "usr-6",
+      "autorizado_por_id": null,
+      "observacion": null,
+      "fecha_hora": "2026-11-09T09:30:00-05:00"
+    },
+    {
+      "id": "mov-18",
+      "insumo_id": "ins-2",
+      "tipo": "entrada",
+      "motivo": null,
+      "cantidad": 6.0,
+      "costo_unitario": 33.0,
+      "detalle_recepcion_id": "drec-18",
+      "detalle_pedido_id": null,
+      "usuario_id": "usr-6",
+      "autorizado_por_id": null,
+      "observacion": null,
+      "fecha_hora": "2026-11-09T10:15:00-05:00"
+    },
+    {
+      "id": "mov-19",
+      "insumo_id": "ins-3",
+      "tipo": "entrada",
+      "motivo": null,
+      "cantidad": 10.0,
+      "costo_unitario": 11.8,
+      "detalle_recepcion_id": "drec-19",
+      "detalle_pedido_id": null,
+      "usuario_id": "usr-6",
+      "autorizado_por_id": null,
+      "observacion": null,
+      "fecha_hora": "2026-11-09T10:15:00-05:00"
+    },
+    {
+      "id": "mov-20",
+      "insumo_id": "ins-8",
+      "tipo": "entrada",
+      "motivo": null,
+      "cantidad": 1.0,
+      "costo_unitario": 9.5,
+      "detalle_recepcion_id": "drec-20",
+      "detalle_pedido_id": null,
+      "usuario_id": "usr-6",
+      "autorizado_por_id": null,
+      "observacion": null,
+      "fecha_hora": "2026-11-09T10:15:00-05:00"
+    },
+    {
+      "id": "mov-21",
+      "insumo_id": "ins-12",
+      "tipo": "entrada",
+      "motivo": null,
+      "cantidad": 2.0,
+      "costo_unitario": 39.0,
+      "detalle_recepcion_id": "drec-21",
+      "detalle_pedido_id": null,
+      "usuario_id": "usr-6",
+      "autorizado_por_id": null,
+      "observacion": null,
+      "fecha_hora": "2026-11-09T10:15:00-05:00"
+    },
+    {
+      "id": "mov-22",
+      "insumo_id": "ins-11",
+      "tipo": "entrada",
+      "motivo": null,
+      "cantidad": 24.0,
+      "costo_unitario": 1.85,
+      "detalle_recepcion_id": "drec-22",
+      "detalle_pedido_id": null,
+      "usuario_id": "usr-6",
+      "autorizado_por_id": null,
+      "observacion": null,
+      "fecha_hora": "2026-11-10T08:45:00-05:00"
+    },
+    {
+      "id": "mov-23",
+      "insumo_id": "ins-10",
+      "tipo": "entrada",
+      "motivo": null,
+      "cantidad": 10.0,
+      "costo_unitario": 6.2,
+      "detalle_recepcion_id": "drec-23",
+      "detalle_pedido_id": null,
+      "usuario_id": "usr-6",
+      "autorizado_por_id": null,
+      "observacion": null,
+      "fecha_hora": "2026-11-10T08:45:00-05:00"
+    },
+    {
+      "id": "mov-24",
+      "insumo_id": "ins-11",
+      "tipo": "salida",
+      "motivo": null,
+      "cantidad": -1.0,
+      "costo_unitario": 1.8,
+      "detalle_recepcion_id": "drec-11",
+      "detalle_pedido_id": "det-14",
+      "usuario_id": "usr-4",
+      "autorizado_por_id": null,
+      "observacion": null,
+      "fecha_hora": "2026-11-10T11:33:00-05:00"
+    },
+    {
+      "id": "mov-25",
+      "insumo_id": "ins-5",
+      "tipo": "salida",
+      "motivo": null,
+      "cantidad": -0.25,
+      "costo_unitario": 2.0,
+      "detalle_recepcion_id": "drec-5",
+      "detalle_pedido_id": "det-12",
+      "usuario_id": "usr-4",
+      "autorizado_por_id": null,
+      "observacion": null,
+      "fecha_hora": "2026-11-10T11:42:00-05:00"
+    },
+    {
+      "id": "mov-26",
+      "insumo_id": "ins-8",
+      "tipo": "salida",
+      "motivo": null,
+      "cantidad": -0.03,
+      "costo_unitario": 9.0,
+      "detalle_recepcion_id": "drec-8",
+      "detalle_pedido_id": "det-12",
+      "usuario_id": "usr-4",
+      "autorizado_por_id": null,
+      "observacion": null,
+      "fecha_hora": "2026-11-10T11:42:00-05:00"
+    },
+    {
+      "id": "mov-27",
+      "insumo_id": "ins-10",
+      "tipo": "salida",
+      "motivo": null,
+      "cantidad": -0.6,
+      "costo_unitario": 6.0,
+      "detalle_recepcion_id": "drec-10",
+      "detalle_pedido_id": "det-17",
+      "usuario_id": "usr-5",
+      "autorizado_por_id": null,
+      "observacion": null,
+      "fecha_hora": "2026-11-10T11:45:00-05:00"
+    },
+    {
+      "id": "mov-28",
+      "insumo_id": "ins-2",
+      "tipo": "salida",
+      "motivo": null,
+      "cantidad": -0.2,
+      "costo_unitario": 32.0,
+      "detalle_recepcion_id": "drec-2",
+      "detalle_pedido_id": "det-13",
+      "usuario_id": "usr-4",
+      "autorizado_por_id": null,
+      "observacion": null,
+      "fecha_hora": "2026-11-10T11:52:00-05:00"
+    },
+    {
+      "id": "mov-29",
+      "insumo_id": "ins-4",
+      "tipo": "salida",
+      "motivo": null,
+      "cantidad": -0.15,
+      "costo_unitario": 3.1,
+      "detalle_recepcion_id": "drec-4",
+      "detalle_pedido_id": "det-13",
+      "usuario_id": "usr-4",
+      "autorizado_por_id": null,
+      "observacion": null,
+      "fecha_hora": "2026-11-10T11:52:00-05:00"
+    },
+    {
+      "id": "mov-30",
+      "insumo_id": "ins-5",
+      "tipo": "salida",
+      "motivo": null,
+      "cantidad": -0.2,
+      "costo_unitario": 2.0,
+      "detalle_recepcion_id": "drec-5",
+      "detalle_pedido_id": "det-13",
+      "usuario_id": "usr-4",
+      "autorizado_por_id": null,
+      "observacion": null,
+      "fecha_hora": "2026-11-10T11:52:00-05:00"
+    },
+    {
+      "id": "mov-31",
+      "insumo_id": "ins-7",
+      "tipo": "salida",
+      "motivo": null,
+      "cantidad": -0.05,
+      "costo_unitario": 2.6,
+      "detalle_recepcion_id": "drec-7",
+      "detalle_pedido_id": "det-13",
+      "usuario_id": "usr-4",
+      "autorizado_por_id": null,
+      "observacion": null,
+      "fecha_hora": "2026-11-10T11:52:00-05:00"
+    },
+    {
+      "id": "mov-32",
+      "insumo_id": "ins-1",
+      "tipo": "salida",
+      "motivo": null,
+      "cantidad": -0.2,
+      "costo_unitario": 27.0,
+      "detalle_recepcion_id": "drec-1",
+      "detalle_pedido_id": "det-15",
+      "usuario_id": "usr-5",
+      "autorizado_por_id": null,
+      "observacion": null,
+      "fecha_hora": "2026-11-10T11:57:00-05:00"
+    },
+    {
+      "id": "mov-33",
+      "insumo_id": "ins-6",
+      "tipo": "salida",
+      "motivo": null,
+      "cantidad": -0.08,
+      "costo_unitario": 4.5,
+      "detalle_recepcion_id": "drec-6",
+      "detalle_pedido_id": "det-15",
+      "usuario_id": "usr-5",
+      "autorizado_por_id": null,
+      "observacion": null,
+      "fecha_hora": "2026-11-10T11:57:00-05:00"
+    },
+    {
+      "id": "mov-34",
+      "insumo_id": "ins-7",
+      "tipo": "salida",
+      "motivo": null,
+      "cantidad": -0.05,
+      "costo_unitario": 2.6,
+      "detalle_recepcion_id": "drec-7",
+      "detalle_pedido_id": "det-15",
+      "usuario_id": "usr-5",
+      "autorizado_por_id": null,
+      "observacion": null,
+      "fecha_hora": "2026-11-10T11:57:00-05:00"
+    },
+    {
+      "id": "mov-35",
+      "insumo_id": "ins-8",
+      "tipo": "salida",
+      "motivo": null,
+      "cantidad": -0.01,
+      "costo_unitario": 9.0,
+      "detalle_recepcion_id": "drec-8",
+      "detalle_pedido_id": "det-15",
+      "usuario_id": "usr-5",
+      "autorizado_por_id": null,
+      "observacion": null,
+      "fecha_hora": "2026-11-10T11:57:00-05:00"
+    },
+    {
+      "id": "mov-36",
+      "insumo_id": "ins-4",
+      "tipo": "salida",
+      "motivo": null,
+      "cantidad": -0.2,
+      "costo_unitario": 3.1,
+      "detalle_recepcion_id": "drec-4",
+      "detalle_pedido_id": "det-16",
+      "usuario_id": "usr-5",
+      "autorizado_por_id": null,
+      "observacion": null,
+      "fecha_hora": "2026-11-10T12:02:00-05:00"
+    },
+    {
+      "id": "mov-37",
+      "insumo_id": "ins-8",
+      "tipo": "salida",
+      "motivo": null,
+      "cantidad": -0.02,
+      "costo_unitario": 9.0,
+      "detalle_recepcion_id": "drec-8",
+      "detalle_pedido_id": "det-16",
+      "usuario_id": "usr-5",
+      "autorizado_por_id": null,
+      "observacion": null,
+      "fecha_hora": "2026-11-10T12:02:00-05:00"
+    },
+    {
+      "id": "mov-38",
+      "insumo_id": "ins-9",
+      "tipo": "salida",
+      "motivo": null,
+      "cantidad": -0.12,
+      "costo_unitario": 40.0,
+      "detalle_recepcion_id": "drec-9",
+      "detalle_pedido_id": "det-16",
+      "usuario_id": "usr-5",
+      "autorizado_por_id": null,
+      "observacion": null,
+      "fecha_hora": "2026-11-10T12:02:00-05:00"
+    },
+    {
+      "id": "mov-39",
+      "insumo_id": "ins-6",
+      "tipo": "salida",
+      "motivo": null,
+      "cantidad": -0.06,
+      "costo_unitario": 4.5,
+      "detalle_recepcion_id": "drec-6",
+      "detalle_pedido_id": "det-11",
+      "usuario_id": "usr-5",
+      "autorizado_por_id": null,
+      "observacion": null,
+      "fecha_hora": "2026-11-10T12:12:00-05:00"
+    },
+    {
+      "id": "mov-40",
+      "insumo_id": "ins-12",
+      "tipo": "salida",
+      "motivo": null,
+      "cantidad": -0.12,
+      "costo_unitario": 38.0,
+      "detalle_recepcion_id": "drec-12",
+      "detalle_pedido_id": "det-11",
+      "usuario_id": "usr-5",
+      "autorizado_por_id": null,
+      "observacion": null,
+      "fecha_hora": "2026-11-10T12:12:00-05:00"
+    },
+    {
+      "id": "mov-41",
+      "insumo_id": "ins-10",
+      "tipo": "salida",
+      "motivo": null,
+      "cantidad": -0.6,
+      "costo_unitario": 6.0,
+      "detalle_recepcion_id": "drec-10",
+      "detalle_pedido_id": "det-3",
+      "usuario_id": "usr-4",
+      "autorizado_por_id": null,
+      "observacion": null,
+      "fecha_hora": "2026-11-10T12:20:00-05:00"
+    },
+    {
+      "id": "mov-42",
+      "insumo_id": "ins-11",
+      "tipo": "salida",
+      "motivo": null,
+      "cantidad": -2.0,
+      "costo_unitario": 1.8,
+      "detalle_recepcion_id": "drec-11",
+      "detalle_pedido_id": "det-6",
+      "usuario_id": "usr-5",
+      "autorizado_por_id": null,
+      "observacion": null,
+      "fecha_hora": "2026-11-10T12:25:00-05:00"
+    },
+    {
+      "id": "mov-43",
+      "insumo_id": "ins-2",
+      "tipo": "salida",
+      "motivo": null,
+      "cantidad": -0.4,
+      "costo_unitario": 32.0,
+      "detalle_recepcion_id": "drec-2",
+      "detalle_pedido_id": "det-9",
+      "usuario_id": "usr-5",
+      "autorizado_por_id": null,
+      "observacion": null,
+      "fecha_hora": "2026-11-10T12:27:00-05:00"
+    },
+    {
+      "id": "mov-44",
+      "insumo_id": "ins-4",
+      "tipo": "salida",
+      "motivo": null,
+      "cantidad": -0.3,
+      "costo_unitario": 3.1,
+      "detalle_recepcion_id": "drec-4",
+      "detalle_pedido_id": "det-9",
+      "usuario_id": "usr-5",
+      "autorizado_por_id": null,
+      "observacion": null,
+      "fecha_hora": "2026-11-10T12:27:00-05:00"
+    },
+    {
+      "id": "mov-45",
+      "insumo_id": "ins-5",
+      "tipo": "salida",
+      "motivo": null,
+      "cantidad": -0.4,
+      "costo_unitario": 2.0,
+      "detalle_recepcion_id": "drec-5",
+      "detalle_pedido_id": "det-9",
+      "usuario_id": "usr-5",
+      "autorizado_por_id": null,
+      "observacion": null,
+      "fecha_hora": "2026-11-10T12:27:00-05:00"
+    },
+    {
+      "id": "mov-46",
+      "insumo_id": "ins-7",
+      "tipo": "salida",
+      "motivo": null,
+      "cantidad": -0.1,
+      "costo_unitario": 2.6,
+      "detalle_recepcion_id": "drec-7",
+      "detalle_pedido_id": "det-9",
+      "usuario_id": "usr-5",
+      "autorizado_por_id": null,
+      "observacion": null,
+      "fecha_hora": "2026-11-10T12:27:00-05:00"
+    },
+    {
+      "id": "mov-47",
+      "insumo_id": "ins-6",
+      "tipo": "ajuste",
+      "motivo": "merma",
+      "cantidad": -0.5,
+      "costo_unitario": 4.5,
+      "detalle_recepcion_id": "drec-6",
+      "detalle_pedido_id": null,
+      "usuario_id": "usr-6",
+      "autorizado_por_id": "usr-1",
+      "observacion": "Limones en mal estado retirados en la revisión diaria",
+      "fecha_hora": "2026-11-10T11:00:00-05:00"
+    }
+  ],
+  "turnos-caja": [
+    {
+      "id": "turno-1",
+      "cajero_id": "usr-2",
+      "fecha": "2026-11-08",
+      "turno": "noche",
+      "fondo_inicial": 150.0,
+      "estado": "observado",
+      "abierto_en": "2026-11-08T18:00:00-05:00",
+      "cerrado_en": "2026-11-08T23:00:00-05:00",
+      "conciliado_por_id": null,
+      "conciliado_en": null,
+      "observacion_conciliacion": null,
+      "arqueos": [
+        {
+          "metodo_pago": "efectivo",
+          "monto_declarado": 140.0,
+          "monto_esperado": 150.0
+        },
+        {
+          "metodo_pago": "tarjeta",
+          "monto_declarado": 0.0,
+          "monto_esperado": 0.0
+        },
+        {
+          "metodo_pago": "transferencia_qr",
+          "monto_declarado": 0.0,
+          "monto_esperado": 0.0
+        }
+      ]
+    },
+    {
+      "id": "turno-2",
+      "cajero_id": "usr-2",
+      "fecha": "2026-11-09",
+      "turno": "manana",
+      "fondo_inicial": 200.0,
+      "estado": "cuadrado",
+      "abierto_en": "2026-11-09T08:00:00-05:00",
+      "cerrado_en": "2026-11-09T15:00:00-05:00",
+      "conciliado_por_id": null,
+      "conciliado_en": null,
+      "observacion_conciliacion": null,
+      "arqueos": [
+        {
+          "metodo_pago": "efectivo",
+          "monto_declarado": 200.0,
+          "monto_esperado": 200.0
+        },
+        {
+          "metodo_pago": "tarjeta",
+          "monto_declarado": 0.0,
+          "monto_esperado": 0.0
+        },
+        {
+          "metodo_pago": "transferencia_qr",
+          "monto_declarado": 0.0,
+          "monto_esperado": 0.0
+        }
+      ]
+    },
+    {
+      "id": "turno-3",
+      "cajero_id": "usr-3",
+      "fecha": "2026-11-09",
+      "turno": "tarde",
+      "fondo_inicial": 200.0,
+      "estado": "conciliado",
+      "abierto_en": "2026-11-09T15:00:00-05:00",
+      "cerrado_en": "2026-11-09T22:00:00-05:00",
+      "conciliado_por_id": "usr-1",
+      "conciliado_en": "2026-11-10T09:00:00-05:00",
+      "observacion_conciliacion": "Faltante de S/ 20.00 por vuelto mal entregado; se registra como pérdida de caja.",
+      "arqueos": [
+        {
+          "metodo_pago": "efectivo",
+          "monto_declarado": 180.0,
+          "monto_esperado": 200.0
+        },
+        {
+          "metodo_pago": "tarjeta",
+          "monto_declarado": 0.0,
+          "monto_esperado": 0.0
+        },
+        {
+          "metodo_pago": "transferencia_qr",
+          "monto_declarado": 0.0,
+          "monto_esperado": 0.0
+        }
+      ]
+    },
+    {
+      "id": "turno-4",
+      "cajero_id": "usr-2",
+      "fecha": "2026-11-09",
+      "turno": "noche",
+      "fondo_inicial": 150.0,
+      "estado": "cuadrado",
+      "abierto_en": "2026-11-09T18:00:00-05:00",
+      "cerrado_en": "2026-11-09T23:30:00-05:00",
+      "conciliado_por_id": null,
+      "conciliado_en": null,
+      "observacion_conciliacion": null,
+      "arqueos": [
+        {
+          "metodo_pago": "efectivo",
+          "monto_declarado": 150.0,
+          "monto_esperado": 150.0
+        },
+        {
+          "metodo_pago": "tarjeta",
+          "monto_declarado": 0.0,
+          "monto_esperado": 0.0
+        },
+        {
+          "metodo_pago": "transferencia_qr",
+          "monto_declarado": 0.0,
+          "monto_esperado": 0.0
+        }
+      ]
+    },
+    {
+      "id": "turno-5",
+      "cajero_id": "usr-2",
+      "fecha": "2026-11-10",
+      "turno": "manana",
+      "fondo_inicial": 200.0,
+      "estado": "abierto",
+      "abierto_en": "2026-11-10T08:00:00-05:00",
+      "cerrado_en": null,
+      "conciliado_por_id": null,
+      "conciliado_en": null,
+      "observacion_conciliacion": null,
+      "arqueos": []
+    }
+  ],
+  "reservas": [
+    {
+      "id": "res-1",
+      "nombre_cliente": "Familia Ríos",
+      "telefono_cliente": "999-111-222",
+      "numero_personas": 4,
+      "fecha": "2026-11-10",
+      "hora": "14:00",
+      "mesa_id": "mesa-4",
+      "estado": "confirmada",
+      "registrado_por_id": "usr-4",
+      "checkin_en": null,
+      "creado_en": "2026-11-08T17:00:00-05:00"
+    },
+    {
+      "id": "res-2",
+      "nombre_cliente": "Carlos Vega",
+      "telefono_cliente": "988-333-444",
+      "numero_personas": 2,
+      "fecha": "2026-11-10",
+      "hora": "13:30",
+      "mesa_id": "mesa-8",
+      "estado": "confirmada",
+      "registrado_por_id": "usr-5",
+      "checkin_en": null,
+      "creado_en": "2026-11-09T11:00:00-05:00"
+    },
+    {
+      "id": "res-3",
+      "nombre_cliente": "Empresa Andina Tec",
+      "telefono_cliente": "977-555-666",
+      "numero_personas": 6,
+      "fecha": "2026-11-10",
+      "hora": "20:00",
+      "mesa_id": null,
+      "estado": "confirmada",
+      "registrado_por_id": "usr-1",
+      "checkin_en": null,
+      "creado_en": "2026-11-09T16:30:00-05:00"
+    },
+    {
+      "id": "res-4",
+      "nombre_cliente": "María Solís",
+      "telefono_cliente": "966-777-888",
+      "numero_personas": 3,
+      "fecha": "2026-11-11",
+      "hora": "19:30",
+      "mesa_id": null,
+      "estado": "confirmada",
+      "registrado_por_id": "usr-4",
+      "checkin_en": null,
+      "creado_en": "2026-11-10T10:00:00-05:00"
+    },
+    {
+      "id": "res-5",
+      "nombre_cliente": "Jorge Paredes",
+      "telefono_cliente": "955-222-111",
+      "numero_personas": 2,
+      "fecha": "2026-11-09",
+      "hora": "20:00",
+      "mesa_id": "mesa-7",
+      "estado": "atendida",
+      "registrado_por_id": "usr-5",
+      "checkin_en": "2026-11-09T19:58:00-05:00",
+      "creado_en": "2026-11-07T12:00:00-05:00"
+    },
+    {
+      "id": "res-6",
+      "nombre_cliente": "Lucía Fernández",
+      "telefono_cliente": "944-888-333",
+      "numero_personas": 4,
+      "fecha": "2026-11-09",
+      "hora": "13:00",
+      "mesa_id": "mesa-1",
+      "estado": "no_show",
+      "registrado_por_id": "usr-4",
+      "checkin_en": null,
+      "creado_en": "2026-11-08T18:20:00-05:00"
+    },
+    {
+      "id": "res-7",
+      "nombre_cliente": "Roberto Chávez",
+      "telefono_cliente": "933-444-555",
+      "numero_personas": 5,
+      "fecha": "2026-11-12",
+      "hora": "21:00",
+      "mesa_id": null,
+      "estado": "cancelada",
+      "registrado_por_id": "usr-1",
+      "checkin_en": null,
+      "creado_en": "2026-11-09T20:10:00-05:00"
+    }
+  ],
+  "auditoria": [
+    {
+      "id": "aud-1",
+      "fecha_hora": "2026-11-10T08:00:00-05:00",
+      "usuario_id": "usr-2",
+      "rol_id": "rol-2",
+      "operacion": "iniciar_sesion",
+      "entidad": "usuario",
+      "registro_id": "usr-2",
+      "resultado": "exito",
+      "autorizado_por_id": null,
+      "detalle": null
+    },
+    {
+      "id": "aud-2",
+      "fecha_hora": "2026-11-10T08:01:00-05:00",
+      "usuario_id": "usr-2",
+      "rol_id": "rol-2",
+      "operacion": "abrir_caja",
+      "entidad": "turno_caja",
+      "registro_id": "turno-5",
+      "resultado": "exito",
+      "autorizado_por_id": null,
+      "detalle": "Turno mañana, fondo S/ 200.00"
+    },
+    {
+      "id": "aud-3",
+      "fecha_hora": "2026-11-10T08:40:00-05:00",
+      "usuario_id": "usr-6",
+      "rol_id": "rol-4",
+      "operacion": "iniciar_sesion",
+      "entidad": "usuario",
+      "registro_id": "usr-6",
+      "resultado": "exito",
+      "autorizado_por_id": null,
+      "detalle": null
+    },
+    {
+      "id": "aud-4",
+      "fecha_hora": "2026-11-10T08:45:00-05:00",
+      "usuario_id": "usr-6",
+      "rol_id": "rol-4",
+      "operacion": "registrar_recepcion",
+      "entidad": "recepcion",
+      "registro_id": "recep-5",
+      "resultado": "exito",
+      "autorizado_por_id": null,
+      "detalle": "Factura F004-0310"
+    },
+    {
+      "id": "aud-5",
+      "fecha_hora": "2026-11-10T09:00:00-05:00",
+      "usuario_id": "usr-1",
+      "rol_id": "rol-1",
+      "operacion": "conciliar_caja",
+      "entidad": "turno_caja",
+      "registro_id": "turno-3",
+      "resultado": "exito",
+      "autorizado_por_id": null,
+      "detalle": "Faltante S/ 20.00 aprobado"
+    },
+    {
+      "id": "aud-6",
+      "fecha_hora": "2026-11-10T10:55:00-05:00",
+      "usuario_id": null,
+      "rol_id": null,
+      "operacion": "iniciar_sesion",
+      "entidad": "usuario",
+      "registro_id": null,
+      "resultado": "fallo",
+      "autorizado_por_id": null,
+      "detalle": "Usuario inexistente"
+    },
+    {
+      "id": "aud-7",
+      "fecha_hora": "2026-11-10T11:00:00-05:00",
+      "usuario_id": "usr-6",
+      "rol_id": "rol-4",
+      "operacion": "ajustar_inventario",
+      "entidad": "insumo",
+      "registro_id": "ins-6",
+      "resultado": "exito",
+      "autorizado_por_id": "usr-1",
+      "detalle": "Merma de limón -0.500 kg"
+    },
+    {
+      "id": "aud-8",
+      "fecha_hora": "2026-11-10T11:30:00-05:00",
+      "usuario_id": "usr-4",
+      "rol_id": "rol-3",
+      "operacion": "crear_pedido",
+      "entidad": "pedido",
+      "registro_id": "ped-5",
+      "resultado": "exito",
+      "autorizado_por_id": null,
+      "detalle": null
+    },
+    {
+      "id": "aud-9",
+      "fecha_hora": "2026-11-10T11:31:00-05:00",
+      "usuario_id": "usr-4",
+      "rol_id": "rol-3",
+      "operacion": "enviar_cocina",
+      "entidad": "pedido",
+      "registro_id": "ped-5",
+      "resultado": "exito",
+      "autorizado_por_id": null,
+      "detalle": null
+    },
+    {
+      "id": "aud-10",
+      "fecha_hora": "2026-11-10T11:40:00-05:00",
+      "usuario_id": "usr-6",
+      "rol_id": "rol-4",
+      "operacion": "marcar_listo",
+      "entidad": "detalle_pedido",
+      "registro_id": "det-12",
+      "resultado": "exito",
+      "autorizado_por_id": null,
+      "detalle": null
+    },
+    {
+      "id": "aud-11",
+      "fecha_hora": "2026-11-10T11:42:00-05:00",
+      "usuario_id": "usr-4",
+      "rol_id": "rol-3",
+      "operacion": "marcar_entregado",
+      "entidad": "detalle_pedido",
+      "registro_id": "det-12",
+      "resultado": "exito",
+      "autorizado_por_id": null,
+      "detalle": "Inventario descontado (PEPS)"
+    },
+    {
+      "id": "aud-12",
+      "fecha_hora": "2026-11-10T12:05:00-05:00",
+      "usuario_id": "usr-2",
+      "rol_id": "rol-2",
+      "operacion": "registrar_pago",
+      "entidad": "pago",
+      "registro_id": "pag-3",
+      "resultado": "exito",
+      "autorizado_por_id": null,
+      "detalle": "Tarjeta S/ 42.00"
+    },
+    {
+      "id": "aud-13",
+      "fecha_hora": "2026-11-10T12:08:00-05:00",
+      "usuario_id": "usr-2",
+      "rol_id": "rol-2",
+      "operacion": "registrar_pago",
+      "entidad": "pago",
+      "registro_id": "pag-4",
+      "resultado": "exito",
+      "autorizado_por_id": null,
+      "detalle": "Efectivo S/ 18.00; cuenta pagada y mesa liberada"
+    },
+    {
+      "id": "aud-14",
+      "fecha_hora": "2026-11-10T12:14:00-05:00",
+      "usuario_id": "usr-2",
+      "rol_id": "rol-2",
+      "operacion": "aplicar_descuento",
+      "entidad": "cuenta",
+      "registro_id": "cta-6",
+      "resultado": "fallo",
+      "autorizado_por_id": null,
+      "detalle": "PIN incorrecto"
+    },
+    {
+      "id": "aud-15",
+      "fecha_hora": "2026-11-10T12:15:00-05:00",
+      "usuario_id": "usr-2",
+      "rol_id": "rol-2",
+      "operacion": "aplicar_descuento",
+      "entidad": "cuenta",
+      "registro_id": "cta-6",
+      "resultado": "exito",
+      "autorizado_por_id": "usr-1",
+      "detalle": "Descuento S/ 8.20"
+    },
+    {
+      "id": "aud-16",
+      "fecha_hora": "2026-11-10T12:20:00-05:00",
+      "usuario_id": "usr-2",
+      "rol_id": "rol-2",
+      "operacion": "registrar_pago",
+      "entidad": "pago",
+      "registro_id": "pag-5",
+      "resultado": "exito",
+      "autorizado_por_id": null,
+      "detalle": "Transferencia/QR S/ 73.80"
+    },
+    {
+      "id": "aud-17",
+      "fecha_hora": "2026-11-10T12:30:00-05:00",
+      "usuario_id": "usr-4",
+      "rol_id": "rol-3",
+      "operacion": "crear_pedido",
+      "entidad": "pedido",
+      "registro_id": "ped-3",
+      "resultado": "exito",
+      "autorizado_por_id": null,
+      "detalle": null
+    },
+    {
+      "id": "aud-18",
+      "fecha_hora": "2026-11-10T12:32:00-05:00",
+      "usuario_id": "usr-2",
+      "rol_id": "rol-2",
+      "operacion": "registrar_pago",
+      "entidad": "pago",
+      "registro_id": "pag-2",
+      "resultado": "exito",
+      "autorizado_por_id": null,
+      "detalle": "Tarjeta S/ 42.00 (pago parcial)"
+    },
+    {
+      "id": "aud-19",
+      "fecha_hora": "2026-11-09T13:15:00-05:00",
+      "usuario_id": "usr-1",
+      "rol_id": "rol-1",
+      "operacion": "no_show_reserva",
+      "entidad": "reserva",
+      "registro_id": "res-6",
+      "resultado": "exito",
+      "autorizado_por_id": null,
+      "detalle": "Tolerancia de 15 min vencida"
+    },
+    {
+      "id": "aud-20",
+      "fecha_hora": "2026-11-10T10:00:00-05:00",
+      "usuario_id": "usr-1",
+      "rol_id": "rol-1",
+      "operacion": "cancelar_reserva",
+      "entidad": "reserva",
+      "registro_id": "res-7",
+      "resultado": "exito",
+      "autorizado_por_id": null,
+      "detalle": "El cliente avisó por teléfono"
+    }
+  ]
+}

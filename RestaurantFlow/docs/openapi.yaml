@@ -1,0 +1,2870 @@
+# RestaurantFlow – Especificación OpenAPI 3.0 generada desde docs/API_CONTRATO.md v1.0
+# No agrega endpoints que no estén en el contrato. Validar en https://editor.swagger.io
+openapi: 3.0.3
+info:
+  title: RestaurantFlow API
+  version: 1.0.0
+  description: 'Contrato de comunicación frontend-backend de RestaurantFlow, generado desde `docs/API_CONTRATO.md`
+    v1.0.
+
+
+    - Cada operación indica su número de acción (E-01 a E-47) y los roles autorizados.
+
+    - Todos los errores usan el mismo formato (`Error`).
+
+    - Ninguna respuesta incluye `password_hash` ni `pin_hash`.
+
+    - Los identificadores son opacos: los esquemas muestran enteros (backend real); la API simulada con JSON Server
+    usa texto (`"ped-1"`).
+
+    - Las reglas de negocio citadas (D-xx) están en `docs/MODELO_DATOS.md` §6.2.'
+servers:
+- url: http://localhost:3000
+  description: API simulada con JSON Server (Laboratorio 13)
+- url: https://{dominio}/api
+  description: Backend real (Laboratorio 5)
+  variables:
+    dominio:
+      default: restaurantflow.example.com
+security:
+- bearerAuth: []
+tags:
+- name: Sesión
+- name: Usuarios
+- name: Mesas
+- name: Pedidos
+- name: Preparación y entrega
+- name: Cuentas y pagos
+- name: Inventario
+- name: Compras
+- name: Cierre de caja
+- name: Reservas
+- name: Auditoría
+paths:
+  /auth/login:
+    post:
+      operationId: iniciarSesion
+      tags:
+      - Sesión
+      summary: Iniciar sesión
+      description: "**Acción:** E-01  \n**Roles:** Público\n\nErrores 401: CREDENCIALES_INVALIDAS o CUENTA_BLOQUEADA\
+        \ (5 intentos fallidos, 15 minutos)."
+      x-roles: Público
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginPeticion'
+            example:
+              username: cajero1
+              password: '********'
+      responses:
+        '200':
+          description: Sesión iniciada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LoginRespuesta'
+        '400':
+          $ref: '#/components/responses/Validacion'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '500':
+          $ref: '#/components/responses/ErrorInterno'
+      security: []
+  /auth/logout:
+    post:
+      operationId: cerrarSesion
+      tags:
+      - Sesión
+      summary: Cerrar sesión
+      description: "**Acción:** E-02  \n**Roles:** Todos los roles"
+      x-roles: Todos los roles
+      responses:
+        '200':
+          description: Sesión cerrada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Mensaje'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '500':
+          $ref: '#/components/responses/ErrorInterno'
+  /roles:
+    get:
+      operationId: listarRoles
+      tags:
+      - Usuarios
+      summary: Listar roles
+      description: "**Acción:** E-03  \n**Roles:** Administrador"
+      x-roles: Administrador
+      responses:
+        '200':
+          description: Lista de roles.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Rol'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/SinPermiso'
+        '500':
+          $ref: '#/components/responses/ErrorInterno'
+  /usuarios:
+    get:
+      operationId: listarUsuarios
+      tags:
+      - Usuarios
+      summary: Listar usuarios
+      description: "**Acción:** E-04  \n**Roles:** Administrador"
+      x-roles: Administrador
+      parameters:
+      - name: rol_id
+        in: query
+        required: false
+        description: Filtrar por rol.
+        schema:
+          type: integer
+      - name: activo
+        in: query
+        required: false
+        description: Filtrar por estado.
+        schema:
+          type: boolean
+      responses:
+        '200':
+          description: Lista de usuarios.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Usuario'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/SinPermiso'
+        '500':
+          $ref: '#/components/responses/ErrorInterno'
+    post:
+      operationId: crearUsuario
+      tags:
+      - Usuarios
+      summary: Crear usuario
+      description: "**Acción:** E-05  \n**Roles:** Administrador\n\n409: USUARIO_DUPLICADO."
+      x-roles: Administrador
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UsuarioNuevo'
+            example:
+              nombre_completo: Rosa Quispe
+              username: cajero3
+              rol_id: 2
+              password: Temporal#2026
+              pin: '4321'
+      responses:
+        '201':
+          description: Usuario creado.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Usuario'
+        '400':
+          $ref: '#/components/responses/Validacion'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/SinPermiso'
+        '404':
+          $ref: '#/components/responses/NoEncontrado'
+        '409':
+          $ref: '#/components/responses/Conflicto'
+        '500':
+          $ref: '#/components/responses/ErrorInterno'
+  /usuarios/{id}:
+    patch:
+      operationId: modificarUsuario
+      tags:
+      - Usuarios
+      summary: Editar, activar o desactivar usuario
+      description: "**Acción:** E-06  \n**Roles:** Administrador\n\n409: OPERACION_NO_PERMITIDA (el administrador\
+        \ no se desactiva ni se quita el rol a sí mismo, D-35)."
+      x-roles: Administrador
+      parameters:
+      - $ref: '#/components/parameters/id'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UsuarioCambios'
+            example:
+              activo: false
+      responses:
+        '200':
+          description: Usuario actualizado.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Usuario'
+        '400':
+          $ref: '#/components/responses/Validacion'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/SinPermiso'
+        '404':
+          $ref: '#/components/responses/NoEncontrado'
+        '409':
+          $ref: '#/components/responses/Conflicto'
+        '500':
+          $ref: '#/components/responses/ErrorInterno'
+  /mesas:
+    get:
+      operationId: listarMesas
+      tags:
+      - Mesas
+      summary: Listar mesas
+      description: "**Acción:** E-07  \n**Roles:** Administrador, Mesero"
+      x-roles: Administrador, Mesero
+      parameters:
+      - name: estado
+        in: query
+        required: false
+        description: libre, ocupada o reservada.
+        schema:
+          type: string
+          enum:
+          - libre
+          - ocupada
+          - reservada
+      responses:
+        '200':
+          description: Lista de mesas.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Mesa'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/SinPermiso'
+        '500':
+          $ref: '#/components/responses/ErrorInterno'
+  /mesas/{id}:
+    patch:
+      operationId: cambiarEstadoMesa
+      tags:
+      - Mesas
+      summary: Asignar o liberar mesa
+      description: "**Acción:** E-08 (asignar), E-09 (liberar)  \n**Roles:** Administrador, Mesero\n\n409: MESA_NO_DISPONIBLE,\
+        \ MESA_RESERVADA, MESA_CON_PEDIDO, TRANSICION_INVALIDA."
+      x-roles: Administrador, Mesero
+      parameters:
+      - $ref: '#/components/parameters/id'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MesaCambioEstado'
+            examples:
+              asignar:
+                summary: E-08 Asignar mesa libre
+                value:
+                  estado: ocupada
+              liberar:
+                summary: E-09 Liberar mesa sin consumo
+                value:
+                  estado: libre
+      responses:
+        '200':
+          description: Mesa actualizada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Mesa'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/SinPermiso'
+        '404':
+          $ref: '#/components/responses/NoEncontrado'
+        '409':
+          $ref: '#/components/responses/Conflicto'
+        '500':
+          $ref: '#/components/responses/ErrorInterno'
+  /productos:
+    get:
+      operationId: listarProductos
+      tags:
+      - Pedidos
+      summary: Listar productos de la carta
+      description: "**Acción:** E-10  \n**Roles:** Administrador, Mesero"
+      x-roles: Administrador, Mesero
+      parameters:
+      - name: categoria
+        in: query
+        required: false
+        description: Categoría.
+        schema:
+          type: string
+          enum:
+          - entradas
+          - fondos
+          - bebidas
+          - postres
+      - name: activo
+        in: query
+        required: false
+        description: Solo activos.
+        schema:
+          type: boolean
+      responses:
+        '200':
+          description: Lista de productos.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Producto'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/SinPermiso'
+        '500':
+          $ref: '#/components/responses/ErrorInterno'
+  /pedidos:
+    get:
+      operationId: listarPedidos
+      tags:
+      - Pedidos
+      summary: Listar pedidos
+      description: "**Acción:** E-11  \n**Roles:** Administrador, Cajero, Mesero (solo los suyos)"
+      x-roles: Administrador, Cajero, Mesero (solo los suyos)
+      parameters:
+      - name: estado
+        in: query
+        required: false
+        description: abierto, cerrado o anulado.
+        schema:
+          type: string
+          enum:
+          - abierto
+          - cerrado
+          - anulado
+      - name: mesa_id
+        in: query
+        required: false
+        description: Filtrar por mesa.
+        schema:
+          type: integer
+      responses:
+        '200':
+          description: Lista de pedidos.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/PedidoResumen'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/SinPermiso'
+        '500':
+          $ref: '#/components/responses/ErrorInterno'
+    post:
+      operationId: crearPedido
+      tags:
+      - Pedidos
+      summary: Registrar pedido (nueva comanda)
+      description: "**Acción:** E-13  \n**Roles:** Administrador, Mesero\n\n409: MESA_CON_PEDIDO, MESA_RESERVADA,\
+        \ PRODUCTO_INACTIVO."
+      x-roles: Administrador, Mesero
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PedidoNuevo'
+            example:
+              mesa_id: 3
+              detalles:
+              - producto_id: 2
+                cantidad: 2
+                observacion: Término medio
+              - producto_id: 6
+                cantidad: 2
+                observacion: null
+      responses:
+        '201':
+          description: Pedido creado con su cuenta; la mesa pasa a ocupada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Pedido'
+        '400':
+          $ref: '#/components/responses/Validacion'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/SinPermiso'
+        '404':
+          $ref: '#/components/responses/NoEncontrado'
+        '409':
+          $ref: '#/components/responses/Conflicto'
+        '500':
+          $ref: '#/components/responses/ErrorInterno'
+  /pedidos/{id}:
+    get:
+      operationId: verPedido
+      tags:
+      - Pedidos
+      summary: Ver detalle del pedido
+      description: "**Acción:** E-12  \n**Roles:** Administrador, Cajero, Mesero (solo los suyos)"
+      x-roles: Administrador, Cajero, Mesero (solo los suyos)
+      parameters:
+      - $ref: '#/components/parameters/id'
+      responses:
+        '200':
+          description: Pedido con sus productos.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Pedido'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/SinPermiso'
+        '404':
+          $ref: '#/components/responses/NoEncontrado'
+        '500':
+          $ref: '#/components/responses/ErrorInterno'
+    patch:
+      operationId: modificarPedido
+      tags:
+      - Pedidos
+      summary: Trasladar o anular pedido
+      description: "**Acción:** E-19 (trasladar), E-20 (anular)  \n**Roles:** Administrador, Mesero (los suyos);\
+        \ con productos enviados: Administrador, Cajero o Mesero con PIN de Administrador o Cajero\n\n403: PIN_INVALIDO,\
+        \ PIN_SIN_AUTORIDAD. 409: PEDIDO_NO_ABIERTO, MESA_NO_DISPONIBLE, MESA_RESERVADA, PEDIDO_CON_ENTREGAS."
+      x-roles: 'Administrador, Mesero (los suyos); con productos enviados: Administrador, Cajero o Mesero con PIN
+        de Administrador o Cajero'
+      parameters:
+      - $ref: '#/components/parameters/id'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PedidoCambio'
+            examples:
+              trasladar:
+                summary: E-19 Trasladar a una mesa libre
+                value:
+                  mesa_id: 7
+              anular:
+                summary: E-20 Anular pedido con productos enviados
+                value:
+                  estado: anulado
+                  motivo: El cliente se retiró
+                  pin: '5678'
+      responses:
+        '200':
+          description: Pedido actualizado.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Pedido'
+        '400':
+          $ref: '#/components/responses/Validacion'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/SinPermiso'
+        '404':
+          $ref: '#/components/responses/NoEncontrado'
+        '409':
+          $ref: '#/components/responses/Conflicto'
+        '500':
+          $ref: '#/components/responses/ErrorInterno'
+  /pedidos/{id}/detalles:
+    post:
+      operationId: agregarProducto
+      tags:
+      - Pedidos
+      summary: Agregar producto al pedido
+      description: "**Acción:** E-14  \n**Roles:** Administrador, Mesero (los suyos)\n\nNo requiere PIN aunque el\
+        \ pedido tenga productos enviados (D-19). 409: PEDIDO_NO_ABIERTO, PRODUCTO_INACTIVO."
+      x-roles: Administrador, Mesero (los suyos)
+      parameters:
+      - $ref: '#/components/parameters/id'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DetalleNuevo'
+            example:
+              producto_id: 8
+              cantidad: 1
+              observacion: null
+      responses:
+        '201':
+          description: Producto agregado en estado registrado.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DetallePedido'
+        '400':
+          $ref: '#/components/responses/Validacion'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/SinPermiso'
+        '404':
+          $ref: '#/components/responses/NoEncontrado'
+        '409':
+          $ref: '#/components/responses/Conflicto'
+        '500':
+          $ref: '#/components/responses/ErrorInterno'
+  /pedidos/{id}/envios-cocina:
+    post:
+      operationId: enviarCocina
+      tags:
+      - Pedidos
+      summary: Enviar a cocina
+      description: "**Acción:** E-18  \n**Roles:** Administrador, Mesero (los suyos)\n\n409: PEDIDO_NO_ABIERTO,\
+        \ SIN_PRODUCTOS_POR_ENVIAR."
+      x-roles: Administrador, Mesero (los suyos)
+      parameters:
+      - $ref: '#/components/parameters/id'
+      responses:
+        '201':
+          description: Productos registrados enviados a cocina.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EnvioCocina'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/SinPermiso'
+        '404':
+          $ref: '#/components/responses/NoEncontrado'
+        '409':
+          $ref: '#/components/responses/Conflicto'
+        '500':
+          $ref: '#/components/responses/ErrorInterno'
+  /detalles-pedido:
+    get:
+      operationId: listarCocina
+      tags:
+      - Preparación y entrega
+      summary: Productos pendientes (pantalla de cocina)
+      description: "**Acción:** E-21  \n**Roles:** Administrador, Mesero (los suyos), Cocina/Almacén"
+      x-roles: Administrador, Mesero (los suyos), Cocina/Almacén
+      parameters:
+      - name: estado
+        in: query
+        required: false
+        description: Repetir el parámetro para varios valores.
+        schema:
+          type: array
+          items:
+            type: string
+            enum:
+            - en_preparacion
+            - listo
+        style: form
+        explode: true
+      responses:
+        '200':
+          description: Productos ordenados por enviado_en.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ItemCocina'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/SinPermiso'
+        '500':
+          $ref: '#/components/responses/ErrorInterno'
+  /detalles-pedido/{id}:
+    patch:
+      operationId: modificarDetalle
+      tags:
+      - Preparación y entrega
+      summary: Modificar, anular, marcar listo o marcar entregado
+      description: "**Acción:** E-15, E-16, E-17 (modificar o anular), E-22 (listo), E-23 (entregado)  \n**Roles:**\
+        \ E-15: Administrador, Mesero. E-16/E-17 enviado: Administrador, Cajero o Mesero con PIN de Administrador\
+        \ o Cajero. E-22: Administrador, Cocina/Almacén. E-23: Administrador, Mesero\n\n403: PIN_INVALIDO, PIN_SIN_AUTORIDAD.\
+        \ 409: TRANSICION_INVALIDA, PEDIDO_NO_ABIERTO, STOCK_INSUFICIENTE (E-23, D-15)."
+      x-roles: 'E-15: Administrador, Mesero. E-16/E-17 enviado: Administrador, Cajero o Mesero con PIN de Administrador
+        o Cajero. E-22: Administrador, Cocina/Almacén. E-23: Administrador, Mesero'
+      parameters:
+      - $ref: '#/components/parameters/id'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DetalleCambio'
+            examples:
+              modificar:
+                summary: E-15 Modificar producto registrado
+                value:
+                  cantidad: 3
+                  observacion: Sin cebolla
+              modificarEnviado:
+                summary: E-16 Modificar producto enviado (PIN)
+                value:
+                  cantidad: 1
+                  pin: '5678'
+              anular:
+                summary: E-17 Anular producto
+                value:
+                  estado: anulado
+              listo:
+                summary: E-22 Marcar listo
+                value:
+                  estado: listo
+              entregado:
+                summary: E-23 Marcar entregado (descuento PEPS)
+                value:
+                  estado: entregado
+      responses:
+        '200':
+          description: Producto actualizado.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DetallePedido'
+        '400':
+          $ref: '#/components/responses/Validacion'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/SinPermiso'
+        '404':
+          $ref: '#/components/responses/NoEncontrado'
+        '409':
+          $ref: '#/components/responses/Conflicto'
+        '500':
+          $ref: '#/components/responses/ErrorInterno'
+  /cuentas:
+    get:
+      operationId: listarCuentas
+      tags:
+      - Cuentas y pagos
+      summary: Listar cuentas
+      description: "**Acción:** E-24  \n**Roles:** Administrador, Cajero, Mesero (solo lectura, los suyos)"
+      x-roles: Administrador, Cajero, Mesero (solo lectura, los suyos)
+      parameters:
+      - name: estado
+        in: query
+        required: false
+        description: abierta, pagada o anulada.
+        schema:
+          type: string
+          enum:
+          - abierta
+          - pagada
+          - anulada
+      responses:
+        '200':
+          description: Lista de cuentas.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CuentaResumen'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/SinPermiso'
+        '500':
+          $ref: '#/components/responses/ErrorInterno'
+  /cuentas/{id}:
+    get:
+      operationId: verCuenta
+      tags:
+      - Cuentas y pagos
+      summary: Ver cuenta (total, pagos y saldo)
+      description: "**Acción:** E-25  \n**Roles:** Administrador, Cajero, Mesero (solo lectura, los suyos)"
+      x-roles: Administrador, Cajero, Mesero (solo lectura, los suyos)
+      parameters:
+      - $ref: '#/components/parameters/id'
+      responses:
+        '200':
+          description: Cuenta con importes calculados.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Cuenta'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/SinPermiso'
+        '404':
+          $ref: '#/components/responses/NoEncontrado'
+        '500':
+          $ref: '#/components/responses/ErrorInterno'
+    patch:
+      operationId: aplicarDescuento
+      tags:
+      - Cuentas y pagos
+      summary: Aplicar descuento
+      description: "**Acción:** E-26  \n**Roles:** Administrador, Cajero (PIN de Administrador)\n\n403: PIN_INVALIDO,\
+        \ PIN_SIN_AUTORIDAD (PIN de cajero). 409: CUENTA_NO_ABIERTA, DESCUENTO_EXCEDE_SALDO."
+      x-roles: Administrador, Cajero (PIN de Administrador)
+      parameters:
+      - $ref: '#/components/parameters/id'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Descuento'
+            example:
+              descuento_monto: 10.0
+              descuento_motivo: Cliente frecuente
+              pin: '1234'
+      responses:
+        '200':
+          description: Cuenta con el descuento aplicado.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Cuenta'
+        '400':
+          $ref: '#/components/responses/Validacion'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/SinPermiso'
+        '404':
+          $ref: '#/components/responses/NoEncontrado'
+        '409':
+          $ref: '#/components/responses/Conflicto'
+        '500':
+          $ref: '#/components/responses/ErrorInterno'
+  /pagos:
+    post:
+      operationId: registrarPago
+      tags:
+      - Cuentas y pagos
+      summary: Registrar pago (por monto o por productos)
+      description: "**Acción:** E-27  \n**Roles:** Administrador, Cajero\n\n409: TURNO_NO_ABIERTO, CUENTA_NO_ABIERTA,\
+        \ MONTO_EXCEDE_SALDO, MONTO_NO_COINCIDE, LINEA_NO_PAGABLE, PAGO_DUPLICADO, PRODUCTOS_PENDIENTES."
+      x-roles: Administrador, Cajero
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PagoNuevo'
+            examples:
+              porMonto:
+                summary: Pago por monto con tarjeta
+                value:
+                  cuenta_id: 1
+                  metodo: tarjeta
+                  monto: 60.0
+                  propina: 6.0
+                  referencia: POS-778812
+              porProductos:
+                summary: División por productos
+                value:
+                  cuenta_id: 1
+                  metodo: efectivo
+                  monto: 44.0
+                  propina: 0.0
+                  referencia: null
+                  detalle_pedido_ids:
+                  - 3
+                  - 4
+      responses:
+        '201':
+          description: Pago registrado.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PagoRegistrado'
+        '400':
+          $ref: '#/components/responses/Validacion'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/SinPermiso'
+        '404':
+          $ref: '#/components/responses/NoEncontrado'
+        '409':
+          $ref: '#/components/responses/Conflicto'
+        '500':
+          $ref: '#/components/responses/ErrorInterno'
+  /insumos:
+    get:
+      operationId: listarInsumos
+      tags:
+      - Inventario
+      summary: Listar insumos y alertas de stock
+      description: "**Acción:** E-28  \n**Roles:** Administrador, Cocina/Almacén"
+      x-roles: Administrador, Cocina/Almacén
+      parameters:
+      - name: bajo_minimo
+        in: query
+        required: false
+        description: Solo bajo el mínimo.
+        schema:
+          type: boolean
+      - name: activo
+        in: query
+        required: false
+        description: Solo activos.
+        schema:
+          type: boolean
+      responses:
+        '200':
+          description: Lista de insumos.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Insumo'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/SinPermiso'
+        '500':
+          $ref: '#/components/responses/ErrorInterno'
+  /movimientos-inventario:
+    get:
+      operationId: listarMovimientos
+      tags:
+      - Inventario
+      summary: Historial de movimientos
+      description: "**Acción:** E-29  \n**Roles:** Administrador, Cocina/Almacén"
+      x-roles: Administrador, Cocina/Almacén
+      parameters:
+      - name: insumo_id
+        in: query
+        required: false
+        description: Insumo.
+        schema:
+          type: integer
+      - name: tipo
+        in: query
+        required: false
+        description: Tipo.
+        schema:
+          type: string
+          enum:
+          - entrada
+          - salida
+          - ajuste
+      - name: desde
+        in: query
+        required: false
+        description: Fecha inicial (inclusive).
+        schema:
+          type: string
+          format: date
+      - name: hasta
+        in: query
+        required: false
+        description: Fecha final (inclusive).
+        schema:
+          type: string
+          format: date
+      responses:
+        '200':
+          description: Movimientos del más reciente al más antiguo.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Movimiento'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/SinPermiso'
+        '500':
+          $ref: '#/components/responses/ErrorInterno'
+  /ajustes-inventario:
+    post:
+      operationId: registrarAjuste
+      tags:
+      - Inventario
+      summary: Registrar ajuste de inventario
+      description: "**Acción:** E-30  \n**Roles:** Administrador (con su propio PIN)\n\n403: PIN_INVALIDO, PIN_SIN_AUTORIDAD.\
+        \ 409: STOCK_INSUFICIENTE."
+      x-roles: Administrador (con su propio PIN)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AjusteNuevo'
+            example:
+              insumo_id: 6
+              cantidad: -0.5
+              motivo: merma
+              observacion: Limones en mal estado
+              pin: '1234'
+      responses:
+        '201':
+          description: Ajuste registrado.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AjusteRegistrado'
+        '400':
+          $ref: '#/components/responses/Validacion'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/SinPermiso'
+        '404':
+          $ref: '#/components/responses/NoEncontrado'
+        '409':
+          $ref: '#/components/responses/Conflicto'
+        '500':
+          $ref: '#/components/responses/ErrorInterno'
+  /proveedores:
+    get:
+      operationId: listarProveedores
+      tags:
+      - Compras
+      summary: Buscar proveedores
+      description: "**Acción:** E-31  \n**Roles:** Administrador, Cocina/Almacén"
+      x-roles: Administrador, Cocina/Almacén
+      parameters:
+      - name: nombre
+        in: query
+        required: false
+        description: Coincidencia parcial sin distinguir mayúsculas.
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Lista de proveedores.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Proveedor'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/SinPermiso'
+        '500':
+          $ref: '#/components/responses/ErrorInterno'
+    post:
+      operationId: crearProveedor
+      tags:
+      - Compras
+      summary: Crear proveedor
+      description: "**Acción:** E-32  \n**Roles:** Administrador, Cocina/Almacén\n\n409: PROVEEDOR_DUPLICADO."
+      x-roles: Administrador, Cocina/Almacén
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProveedorNuevo'
+            example:
+              nombre: Avícola San Fernando
+      responses:
+        '201':
+          description: Proveedor creado.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Proveedor'
+        '400':
+          $ref: '#/components/responses/Validacion'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/SinPermiso'
+        '409':
+          $ref: '#/components/responses/Conflicto'
+        '500':
+          $ref: '#/components/responses/ErrorInterno'
+  /recepciones:
+    get:
+      operationId: listarRecepciones
+      tags:
+      - Compras
+      summary: Listar recepciones
+      description: "**Acción:** E-33  \n**Roles:** Administrador, Cocina/Almacén"
+      x-roles: Administrador, Cocina/Almacén
+      parameters:
+      - name: proveedor_id
+        in: query
+        required: false
+        description: Proveedor.
+        schema:
+          type: integer
+      - name: numero_documento
+        in: query
+        required: false
+        description: Número de documento.
+        schema:
+          type: string
+      - name: desde
+        in: query
+        required: false
+        description: Fecha inicial.
+        schema:
+          type: string
+          format: date
+      - name: hasta
+        in: query
+        required: false
+        description: Fecha final.
+        schema:
+          type: string
+          format: date
+      responses:
+        '200':
+          description: Lista de recepciones.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/RecepcionResumen'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/SinPermiso'
+        '500':
+          $ref: '#/components/responses/ErrorInterno'
+    post:
+      operationId: registrarRecepcion
+      tags:
+      - Compras
+      summary: Registrar ingreso de mercancía
+      description: "**Acción:** E-35  \n**Roles:** Administrador, Cocina/Almacén\n\n409: DOCUMENTO_DUPLICADO."
+      x-roles: Administrador, Cocina/Almacén
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RecepcionNueva'
+            example:
+              proveedor_id: 1
+              tipo_documento: factura
+              numero_documento: F001-004530
+              fecha_recepcion: '2026-11-10'
+              detalles:
+              - insumo_id: 1
+                cantidad: 8.0
+                costo_unitario: 32.5
+              - insumo_id: 6
+                cantidad: 5.0
+                costo_unitario: 4.8
+      responses:
+        '201':
+          description: Recepción registrada; crea capas PEPS y actualiza el stock.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Recepcion'
+        '400':
+          $ref: '#/components/responses/Validacion'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/SinPermiso'
+        '404':
+          $ref: '#/components/responses/NoEncontrado'
+        '409':
+          $ref: '#/components/responses/Conflicto'
+        '500':
+          $ref: '#/components/responses/ErrorInterno'
+  /recepciones/{id}:
+    get:
+      operationId: verRecepcion
+      tags:
+      - Compras
+      summary: Ver recepción
+      description: "**Acción:** E-34  \n**Roles:** Administrador, Cocina/Almacén"
+      x-roles: Administrador, Cocina/Almacén
+      parameters:
+      - $ref: '#/components/parameters/id'
+      responses:
+        '200':
+          description: Recepción con sus líneas.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Recepcion'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/SinPermiso'
+        '404':
+          $ref: '#/components/responses/NoEncontrado'
+        '500':
+          $ref: '#/components/responses/ErrorInterno'
+  /turnos-caja:
+    get:
+      operationId: listarTurnos
+      tags:
+      - Cierre de caja
+      summary: Listar turnos de caja
+      description: "**Acción:** E-36  \n**Roles:** Administrador, Cajero (solo los suyos)"
+      x-roles: Administrador, Cajero (solo los suyos)
+      parameters:
+      - name: estado
+        in: query
+        required: false
+        description: Estado.
+        schema:
+          type: string
+          enum:
+          - abierto
+          - cuadrado
+          - observado
+          - conciliado
+      - name: fecha
+        in: query
+        required: false
+        description: Fecha.
+        schema:
+          type: string
+          format: date
+      - name: cajero_id
+        in: query
+        required: false
+        description: Solo para el administrador.
+        schema:
+          type: integer
+      responses:
+        '200':
+          description: Lista de turnos.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/TurnoResumen'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/SinPermiso'
+        '500':
+          $ref: '#/components/responses/ErrorInterno'
+    post:
+      operationId: abrirTurno
+      tags:
+      - Cierre de caja
+      summary: Abrir turno de caja
+      description: "**Acción:** E-38  \n**Roles:** Administrador, Cajero\n\n409: TURNO_YA_ABIERTO, TURNO_DUPLICADO."
+      x-roles: Administrador, Cajero
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TurnoNuevo'
+            example:
+              turno: tarde
+              fondo_inicial: 200.0
+      responses:
+        '201':
+          description: Turno abierto.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TurnoResumen'
+        '400':
+          $ref: '#/components/responses/Validacion'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/SinPermiso'
+        '409':
+          $ref: '#/components/responses/Conflicto'
+        '500':
+          $ref: '#/components/responses/ErrorInterno'
+  /turnos-caja/{id}:
+    get:
+      operationId: verTurno
+      tags:
+      - Cierre de caja
+      summary: Ver turno (pagos y arqueos)
+      description: "**Acción:** E-37  \n**Roles:** Administrador, Cajero (solo los suyos)"
+      x-roles: Administrador, Cajero (solo los suyos)
+      parameters:
+      - $ref: '#/components/parameters/id'
+      responses:
+        '200':
+          description: Turno; los campos visibles dependen del rol y del estado (D-31).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Turno'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/SinPermiso'
+        '404':
+          $ref: '#/components/responses/NoEncontrado'
+        '500':
+          $ref: '#/components/responses/ErrorInterno'
+    patch:
+      operationId: conciliarTurno
+      tags:
+      - Cierre de caja
+      summary: Conciliar turno observado
+      description: "**Acción:** E-40  \n**Roles:** Administrador\n\n409: TRANSICION_INVALIDA (el turno no está observado)."
+      x-roles: Administrador
+      parameters:
+      - $ref: '#/components/parameters/id'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Conciliacion'
+            example:
+              estado: conciliado
+              observacion_conciliacion: Faltante de S/ 10 repuesto por el cajero.
+      responses:
+        '200':
+          description: Turno conciliado.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Turno'
+        '400':
+          $ref: '#/components/responses/Validacion'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/SinPermiso'
+        '404':
+          $ref: '#/components/responses/NoEncontrado'
+        '409':
+          $ref: '#/components/responses/Conflicto'
+        '500':
+          $ref: '#/components/responses/ErrorInterno'
+  /turnos-caja/{id}/arqueos:
+    post:
+      operationId: cerrarTurno
+      tags:
+      - Cierre de caja
+      summary: Cierre ciego
+      description: "**Acción:** E-39  \n**Roles:** Administrador, Cajero (solo los suyos)\n\n409: TURNO_NO_ABIERTO."
+      x-roles: Administrador, Cajero (solo los suyos)
+      parameters:
+      - $ref: '#/components/parameters/id'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CierreCiego'
+            example:
+              arqueos:
+              - metodo_pago: efectivo
+                monto_declarado: 730.0
+              - metodo_pago: tarjeta
+                monto_declarado: 312.0
+              - metodo_pago: transferencia_qr
+                monto_declarado: 95.0
+      responses:
+        '201':
+          description: Turno cerrado como cuadrado u observado; el cajero no recibe monto_esperado.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Turno'
+        '400':
+          $ref: '#/components/responses/Validacion'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/SinPermiso'
+        '404':
+          $ref: '#/components/responses/NoEncontrado'
+        '409':
+          $ref: '#/components/responses/Conflicto'
+        '500':
+          $ref: '#/components/responses/ErrorInterno'
+  /reservas:
+    get:
+      operationId: listarReservas
+      tags:
+      - Reservas
+      summary: Listar reservas del día y próximas
+      description: "**Acción:** E-41  \n**Roles:** Administrador, Mesero"
+      x-roles: Administrador, Mesero
+      parameters:
+      - name: fecha
+        in: query
+        required: false
+        description: Un día concreto.
+        schema:
+          type: string
+          format: date
+      - name: desde
+        in: query
+        required: false
+        description: Ese día y los siguientes.
+        schema:
+          type: string
+          format: date
+      - name: estado
+        in: query
+        required: false
+        description: Estado.
+        schema:
+          type: string
+          enum:
+          - confirmada
+          - atendida
+          - no_show
+          - cancelada
+      responses:
+        '200':
+          description: Lista de reservas.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Reserva'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/SinPermiso'
+        '500':
+          $ref: '#/components/responses/ErrorInterno'
+    post:
+      operationId: crearReserva
+      tags:
+      - Reservas
+      summary: Registrar reserva
+      description: "**Acción:** E-42  \n**Roles:** Administrador, Mesero\n\n409: RESERVA_CONFLICTO, CAPACIDAD_EXCEDIDA."
+      x-roles: Administrador, Mesero
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReservaNueva'
+            example:
+              nombre_cliente: Jorge Ramírez
+              telefono_cliente: 912-345-678
+              numero_personas: 2
+              fecha: '2026-11-20'
+              hora: '19:30'
+              mesa_id: 5
+      responses:
+        '201':
+          description: Reserva confirmada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Reserva'
+        '400':
+          $ref: '#/components/responses/Validacion'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/SinPermiso'
+        '404':
+          $ref: '#/components/responses/NoEncontrado'
+        '409':
+          $ref: '#/components/responses/Conflicto'
+        '500':
+          $ref: '#/components/responses/ErrorInterno'
+  /reservas/{id}:
+    patch:
+      operationId: modificarReserva
+      tags:
+      - Reservas
+      summary: Asignar mesa, check-in, cancelar o No Show
+      description: "**Acción:** E-43 (mesa), E-44 (check-in), E-45 (cancelar), E-46 (No Show)  \n**Roles:** Administrador,\
+        \ Mesero\n\n409: RESERVA_CONFLICTO, CAPACIDAD_EXCEDIDA, RESERVA_SIN_MESA, MESA_NO_DISPONIBLE, TOLERANCIA_NO_CUMPLIDA,\
+        \ TRANSICION_INVALIDA."
+      x-roles: Administrador, Mesero
+      parameters:
+      - $ref: '#/components/parameters/id'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReservaCambio'
+            examples:
+              asignarMesa:
+                summary: E-43 Asignar o cambiar mesa
+                value:
+                  mesa_id: 6
+              checkin:
+                summary: E-44 Check-in
+                value:
+                  estado: atendida
+              cancelar:
+                summary: E-45 Cancelar
+                value:
+                  estado: cancelada
+              noShow:
+                summary: E-46 No Show manual
+                value:
+                  estado: no_show
+      responses:
+        '200':
+          description: Reserva actualizada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Reserva'
+        '400':
+          $ref: '#/components/responses/Validacion'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/SinPermiso'
+        '404':
+          $ref: '#/components/responses/NoEncontrado'
+        '409':
+          $ref: '#/components/responses/Conflicto'
+        '500':
+          $ref: '#/components/responses/ErrorInterno'
+  /auditoria:
+    get:
+      operationId: consultarAuditoria
+      tags:
+      - Auditoría
+      summary: Consultar auditoría
+      description: "**Acción:** E-47  \n**Roles:** Administrador"
+      x-roles: Administrador
+      parameters:
+      - name: desde
+        in: query
+        required: false
+        description: Fecha inicial.
+        schema:
+          type: string
+          format: date
+      - name: hasta
+        in: query
+        required: false
+        description: Fecha final.
+        schema:
+          type: string
+          format: date
+      - name: usuario_id
+        in: query
+        required: false
+        description: Usuario.
+        schema:
+          type: integer
+      - name: operacion
+        in: query
+        required: false
+        description: Código de operación (D-17).
+        schema:
+          type: string
+      - name: resultado
+        in: query
+        required: false
+        description: Resultado.
+        schema:
+          type: string
+          enum:
+          - exito
+          - fallo
+      - name: pagina
+        in: query
+        required: false
+        description: Número de página.
+        schema:
+          type: integer
+          minimum: 1
+          default: 1
+      - name: limite
+        in: query
+        required: false
+        description: Registros por página (máximo 200).
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 200
+          default: 50
+      responses:
+        '200':
+          description: Registros del más reciente al más antiguo.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Auditoria'
+          headers:
+            X-Total-Count:
+              description: Total de registros que cumplen los filtros.
+              schema:
+                type: integer
+        '400':
+          $ref: '#/components/responses/Validacion'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/SinPermiso'
+        '500':
+          $ref: '#/components/responses/ErrorInterno'
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: Token devuelto por POST /auth/login. Caduca tras 30 minutos de inactividad.
+  parameters:
+    id:
+      name: id
+      in: path
+      required: true
+      description: Identificador entero del registro.
+      schema:
+        type: integer
+  responses:
+    Validacion:
+      description: 400 – Datos inválidos (VALIDACION).
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            error:
+              codigo: VALIDACION
+              mensaje: Revise los campos marcados.
+              detalles: []
+    NoAutenticado:
+      description: 401 – No autenticado (CREDENCIALES_INVALIDAS, CUENTA_BLOQUEADA o SESION_EXPIRADA).
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            error:
+              codigo: SESION_EXPIRADA
+              mensaje: Su sesión expiró. Inicie sesión nuevamente.
+              detalles: []
+    SinPermiso:
+      description: 403 – Sin permiso (ACCESO_DENEGADO, PIN_INVALIDO o PIN_SIN_AUTORIDAD).
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            error:
+              codigo: ACCESO_DENEGADO
+              mensaje: Su rol no tiene permiso para esta operación.
+              detalles: []
+    NoEncontrado:
+      description: 404 – El registro no existe (NO_ENCONTRADO).
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            error:
+              codigo: NO_ENCONTRADO
+              mensaje: El pedido 99 no existe.
+              detalles: []
+    Conflicto:
+      description: 409 – Conflicto con una regla de negocio (ver el catálogo de códigos en API_CONTRATO §2.3).
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            error:
+              codigo: MESA_CON_PEDIDO
+              mensaje: La mesa 2 ya tiene un pedido abierto.
+              detalles: []
+    ErrorInterno:
+      description: 500 – Error no controlado del servidor (ERROR_INTERNO).
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            error:
+              codigo: ERROR_INTERNO
+              mensaje: Ocurrió un error inesperado. Intente nuevamente.
+              detalles: []
+  schemas:
+    Error:
+      type: object
+      required:
+      - error
+      description: Formato único de error (API_CONTRATO §2).
+      properties:
+        error:
+          type: object
+          required:
+          - codigo
+          - mensaje
+          - detalles
+          properties:
+            codigo:
+              type: string
+              example: RESERVA_CONFLICTO
+              description: Código fijo; el frontend decide según este valor (catálogo en §2.3).
+            mensaje:
+              type: string
+              example: La mesa 4 ya tiene una reserva confirmada el 2026-11-20 a las 19:30.
+            detalles:
+              type: array
+              items:
+                type: object
+                properties:
+                  campo:
+                    type: string
+                    example: hora
+                  mensaje:
+                    type: string
+                    example: Horario no disponible para la mesa seleccionada
+    Mensaje:
+      type: object
+      properties:
+        mensaje:
+          type: string
+          example: Sesión cerrada
+    LoginPeticion:
+      type: object
+      required:
+      - username
+      - password
+      properties:
+        username:
+          type: string
+          example: cajero1
+        password:
+          type: string
+          format: password
+          writeOnly: true
+    Rol:
+      type: object
+      properties:
+        id:
+          type: integer
+        nombre:
+          type: string
+          enum:
+          - administrador
+          - cajero
+          - mesero
+          - cocina_almacen
+        descripcion:
+          type: string
+          nullable: true
+    LoginRespuesta:
+      type: object
+      properties:
+        token:
+          type: string
+          example: eyJhbGciOiJIUzI1NiIs...
+        expira_en:
+          type: string
+          format: date-time
+          example: '2026-11-10T12:45:00-05:00'
+        usuario:
+          type: object
+          properties:
+            id:
+              type: integer
+            nombre_completo:
+              type: string
+            username:
+              type: string
+            rol:
+              type: object
+              properties:
+                id:
+                  type: integer
+                nombre:
+                  type: string
+    Usuario:
+      type: object
+      description: Nunca incluye password_hash, pin_hash ni intentos_fallidos.
+      properties:
+        id:
+          type: integer
+        nombre_completo:
+          type: string
+        username:
+          type: string
+        rol_id:
+          type: integer
+        rol_nombre:
+          type: string
+        activo:
+          type: boolean
+        tiene_pin:
+          type: boolean
+          description: 'Calculado: indica si tiene PIN, sin revelarlo.'
+        bloqueado_hasta:
+          type: string
+          format: date-time
+          example: '2026-11-10T12:45:00-05:00'
+          nullable: true
+        creado_en:
+          type: string
+          format: date-time
+          example: '2026-11-10T12:45:00-05:00'
+    UsuarioNuevo:
+      type: object
+      required:
+      - nombre_completo
+      - username
+      - rol_id
+      - password
+      properties:
+        nombre_completo:
+          type: string
+          minLength: 3
+          maxLength: 100
+        username:
+          type: string
+          pattern: ^[a-z0-9._]{3,30}$
+        rol_id:
+          type: integer
+        password:
+          type: string
+          format: password
+          minLength: 8
+          writeOnly: true
+        pin:
+          type: string
+          pattern: ^[0-9]{4,6}$
+          writeOnly: true
+          description: Obligatorio para los roles administrador y cajero.
+    UsuarioCambios:
+      type: object
+      minProperties: 1
+      properties:
+        nombre_completo:
+          type: string
+          minLength: 3
+          maxLength: 100
+        rol_id:
+          type: integer
+        activo:
+          type: boolean
+        password:
+          type: string
+          format: password
+          minLength: 8
+          writeOnly: true
+        pin:
+          type: string
+          pattern: ^[0-9]{4,6}$
+          writeOnly: true
+          description: PIN del usuario que autoriza. Nunca se devuelve ni se guarda en auditoría.
+    Mesa:
+      type: object
+      properties:
+        id:
+          type: integer
+        numero:
+          type: integer
+        capacidad:
+          type: integer
+        estado:
+          type: string
+          enum:
+          - libre
+          - ocupada
+          - reservada
+        pedido_abierto_id:
+          type: integer
+          nullable: true
+        reserva_proxima:
+          type: object
+          nullable: true
+          properties:
+            id:
+              type: integer
+            hora:
+              type: string
+              pattern: ^([01][0-9]|2[0-3]):[0-5][0-9]$
+              example: '19:30'
+            nombre_cliente:
+              type: string
+    MesaCambioEstado:
+      type: object
+      required:
+      - estado
+      properties:
+        estado:
+          type: string
+          enum:
+          - ocupada
+          - libre
+          description: ocupada = asignar (E-08); libre = liberar sin consumo (E-09).
+    Producto:
+      type: object
+      properties:
+        id:
+          type: integer
+        nombre:
+          type: string
+        categoria:
+          type: string
+          enum:
+          - entradas
+          - fondos
+          - bebidas
+          - postres
+        precio:
+          type: number
+          format: double
+          multipleOf: 0.01
+          description: Precio con IGV incluido.
+        activo:
+          type: boolean
+    DetallePedido:
+      type: object
+      properties:
+        id:
+          type: integer
+        pedido_id:
+          type: integer
+        producto_id:
+          type: integer
+        producto_nombre:
+          type: string
+        cantidad:
+          type: integer
+        precio_unitario:
+          type: number
+          format: double
+          multipleOf: 0.01
+        observacion:
+          type: string
+          nullable: true
+        estado:
+          type: string
+          enum:
+          - registrado
+          - en_preparacion
+          - listo
+          - entregado
+          - anulado
+        enviado_en:
+          type: string
+          format: date-time
+          example: '2026-11-10T12:45:00-05:00'
+          nullable: true
+        listo_en:
+          type: string
+          format: date-time
+          example: '2026-11-10T12:45:00-05:00'
+          nullable: true
+        entregado_en:
+          type: string
+          format: date-time
+          example: '2026-11-10T12:45:00-05:00'
+          nullable: true
+        autorizado_por_id:
+          type: integer
+          nullable: true
+        autorizado_por_nombre:
+          type: string
+          nullable: true
+    DetalleNuevo:
+      type: object
+      required:
+      - producto_id
+      - cantidad
+      properties:
+        producto_id:
+          type: integer
+        cantidad:
+          type: integer
+          minimum: 1
+          maximum: 99
+        observacion:
+          type: string
+          maxLength: 200
+          nullable: true
+    DetalleCambio:
+      type: object
+      minProperties: 1
+      description: E-15 (registrado, sin PIN), E-16 (enviado, con PIN de Adm o Caj), E-17 (anular), E-22 (listo),
+        E-23 (entregado).
+      properties:
+        cantidad:
+          type: integer
+          minimum: 1
+          maximum: 99
+        observacion:
+          type: string
+          maxLength: 200
+          nullable: true
+        estado:
+          type: string
+          enum:
+          - anulado
+          - listo
+          - entregado
+        pin:
+          type: string
+          pattern: ^[0-9]{4,6}$
+          writeOnly: true
+          description: PIN del usuario que autoriza. Nunca se devuelve ni se guarda en auditoría.
+    ItemCocina:
+      type: object
+      properties:
+        id:
+          type: integer
+        pedido_id:
+          type: integer
+        mesa_numero:
+          type: integer
+        mesero_nombre:
+          type: string
+        producto_nombre:
+          type: string
+        cantidad:
+          type: integer
+        observacion:
+          type: string
+          nullable: true
+        estado:
+          type: string
+          enum:
+          - en_preparacion
+          - listo
+        enviado_en:
+          type: string
+          format: date-time
+          example: '2026-11-10T12:45:00-05:00'
+    PedidoResumen:
+      type: object
+      properties:
+        id:
+          type: integer
+        mesa_id:
+          type: integer
+        mesa_numero:
+          type: integer
+        mesero_id:
+          type: integer
+        mesero_nombre:
+          type: string
+        estado:
+          type: string
+          enum:
+          - abierto
+          - cerrado
+          - anulado
+        estado_preparacion:
+          type: string
+          enum:
+          - registrado
+          - en_preparacion
+          - listo
+          - entregado
+          description: 'Calculado: estado menos avanzado de sus productos no anulados (D-05).'
+        total:
+          type: number
+          format: double
+          multipleOf: 0.01
+        enviado_en:
+          type: string
+          format: date-time
+          example: '2026-11-10T12:45:00-05:00'
+          nullable: true
+        creado_en:
+          type: string
+          format: date-time
+          example: '2026-11-10T12:45:00-05:00'
+    Pedido:
+      allOf:
+      - $ref: '#/components/schemas/PedidoResumen'
+      - type: object
+        properties:
+          cuenta_id:
+            type: integer
+          detalles:
+            type: array
+            items:
+              $ref: '#/components/schemas/DetallePedido'
+    PedidoNuevo:
+      type: object
+      required:
+      - mesa_id
+      - detalles
+      properties:
+        mesa_id:
+          type: integer
+        detalles:
+          type: array
+          minItems: 1
+          items:
+            $ref: '#/components/schemas/DetalleNuevo'
+    PedidoCambio:
+      type: object
+      minProperties: 1
+      description: 'Trasladar (E-19): solo mesa_id. Anular (E-20): estado, motivo y pin si hay productos enviados.'
+      properties:
+        mesa_id:
+          type: integer
+        estado:
+          type: string
+          enum:
+          - anulado
+        motivo:
+          type: string
+          minLength: 3
+          maxLength: 200
+          description: Se guarda en auditoria.detalle.
+        pin:
+          type: string
+          pattern: ^[0-9]{4,6}$
+          writeOnly: true
+          description: PIN del usuario que autoriza. Nunca se devuelve ni se guarda en auditoría.
+    EnvioCocina:
+      type: object
+      properties:
+        pedido_id:
+          type: integer
+        enviado_en:
+          type: string
+          format: date-time
+          example: '2026-11-10T12:45:00-05:00'
+        detalles_enviados:
+          type: array
+          items:
+            type: integer
+    PagoEnCuenta:
+      type: object
+      properties:
+        id:
+          type: integer
+        metodo:
+          type: string
+        monto:
+          type: number
+          format: double
+          multipleOf: 0.01
+        propina:
+          type: number
+          format: double
+          multipleOf: 0.01
+        referencia:
+          type: string
+          nullable: true
+        fecha_hora:
+          type: string
+          format: date-time
+          example: '2026-11-10T12:45:00-05:00'
+        cajero_nombre:
+          type: string
+        detalle_pedido_ids:
+          type: array
+          items:
+            type: integer
+    CuentaResumen:
+      type: object
+      properties:
+        id:
+          type: integer
+        pedido_id:
+          type: integer
+        mesa_numero:
+          type: integer
+        estado:
+          type: string
+          enum:
+          - abierta
+          - pagada
+          - anulada
+        total:
+          type: number
+          format: double
+          multipleOf: 0.01
+        saldo:
+          type: number
+          format: double
+          multipleOf: 0.01
+    Cuenta:
+      type: object
+      description: Los importes son calculados por el servidor (D-09, D-11).
+      properties:
+        id:
+          type: integer
+        pedido_id:
+          type: integer
+        mesa_numero:
+          type: integer
+        estado:
+          type: string
+          enum:
+          - abierta
+          - pagada
+          - anulada
+        tasa_impuesto:
+          type: number
+          format: double
+          multipleOf: 0.01
+        subtotal_productos:
+          type: number
+          format: double
+          multipleOf: 0.01
+        descuento_monto:
+          type: number
+          format: double
+          multipleOf: 0.01
+        descuento_motivo:
+          type: string
+          nullable: true
+        descuento_autorizado_por_id:
+          type: integer
+          nullable: true
+        descuento_autorizado_por_nombre:
+          type: string
+          nullable: true
+        total:
+          type: number
+          format: double
+          multipleOf: 0.01
+        subtotal_sin_impuesto:
+          type: number
+          format: double
+          multipleOf: 0.01
+        impuesto_incluido:
+          type: number
+          format: double
+          multipleOf: 0.01
+        total_pagado:
+          type: number
+          format: double
+          multipleOf: 0.01
+        total_propinas:
+          type: number
+          format: double
+          multipleOf: 0.01
+        saldo:
+          type: number
+          format: double
+          multipleOf: 0.01
+        detalles:
+          type: array
+          items:
+            type: object
+            properties:
+              id:
+                type: integer
+              producto_nombre:
+                type: string
+              cantidad:
+                type: integer
+              precio_unitario:
+                type: number
+                format: double
+                multipleOf: 0.01
+              importe:
+                type: number
+                format: double
+                multipleOf: 0.01
+              estado:
+                type: string
+                enum:
+                - registrado
+                - en_preparacion
+                - listo
+                - entregado
+                - anulado
+              pago_id:
+                type: integer
+                nullable: true
+        pagos:
+          type: array
+          items:
+            $ref: '#/components/schemas/PagoEnCuenta'
+    Descuento:
+      type: object
+      required:
+      - descuento_monto
+      - descuento_motivo
+      - pin
+      properties:
+        descuento_monto:
+          type: number
+          format: double
+          multipleOf: 0.01
+          exclusiveMinimum: true
+          minimum: 0
+        descuento_motivo:
+          type: string
+          minLength: 3
+          maxLength: 200
+        pin:
+          type: string
+          pattern: ^[0-9]{4,6}$
+          writeOnly: true
+          description: Debe ser de un administrador (RF-11, D-27).
+    PagoNuevo:
+      type: object
+      required:
+      - cuenta_id
+      - metodo
+      - monto
+      properties:
+        cuenta_id:
+          type: integer
+        metodo:
+          type: string
+          enum:
+          - efectivo
+          - tarjeta
+          - transferencia_qr
+        monto:
+          type: number
+          format: double
+          multipleOf: 0.01
+          exclusiveMinimum: true
+          minimum: 0
+        propina:
+          type: number
+          format: double
+          multipleOf: 0.01
+          minimum: 0
+          default: 0
+        referencia:
+          type: string
+          maxLength: 50
+          nullable: true
+          description: Obligatoria en tarjeta y transferencia_qr (D-23); única por método (D-25).
+        detalle_pedido_ids:
+          type: array
+          items:
+            type: integer
+          description: Solo en la división por productos (D-10, D-24, D-32).
+    PagoRegistrado:
+      type: object
+      properties:
+        pago:
+          type: object
+          properties:
+            id:
+              type: integer
+            cuenta_id:
+              type: integer
+            metodo:
+              type: string
+            monto:
+              type: number
+              format: double
+              multipleOf: 0.01
+            propina:
+              type: number
+              format: double
+              multipleOf: 0.01
+            referencia:
+              type: string
+              nullable: true
+            fecha_hora:
+              type: string
+              format: date-time
+              example: '2026-11-10T12:45:00-05:00'
+            detalle_pedido_ids:
+              type: array
+              items:
+                type: integer
+        cuenta:
+          type: object
+          properties:
+            id:
+              type: integer
+            estado:
+              type: string
+            total:
+              type: number
+              format: double
+              multipleOf: 0.01
+            total_pagado:
+              type: number
+              format: double
+              multipleOf: 0.01
+            saldo:
+              type: number
+              format: double
+              multipleOf: 0.01
+        mesa:
+          type: object
+          nullable: true
+          description: Solo si el pago dejó el saldo en 0 y la mesa se liberó (D-03).
+          properties:
+            id:
+              type: integer
+            numero:
+              type: integer
+            estado:
+              type: string
+    Insumo:
+      type: object
+      properties:
+        id:
+          type: integer
+        nombre:
+          type: string
+        unidad_medida:
+          type: string
+          enum:
+          - kg
+          - g
+          - l
+          - ml
+          - unidad
+        stock_actual:
+          type: number
+          format: double
+        stock_minimo:
+          type: number
+          format: double
+        bajo_minimo:
+          type: boolean
+          description: Calculado.
+        costo_promedio:
+          type: number
+          description: 'Calculado: promedio ponderado de las capas con saldo.'
+        activo:
+          type: boolean
+    Movimiento:
+      type: object
+      properties:
+        id:
+          type: integer
+        insumo_id:
+          type: integer
+        insumo_nombre:
+          type: string
+        tipo:
+          type: string
+          enum:
+          - entrada
+          - salida
+          - ajuste
+        motivo:
+          type: string
+          enum:
+          - merma
+          - desperdicio
+          - correccion
+          nullable: true
+        cantidad:
+          type: number
+          format: double
+        costo_unitario:
+          type: number
+          nullable: true
+        detalle_recepcion_id:
+          type: integer
+          nullable: true
+        detalle_pedido_id:
+          type: integer
+          nullable: true
+        usuario_nombre:
+          type: string
+        autorizado_por_nombre:
+          type: string
+          nullable: true
+        observacion:
+          type: string
+          nullable: true
+        fecha_hora:
+          type: string
+          format: date-time
+          example: '2026-11-10T12:45:00-05:00'
+    AjusteNuevo:
+      type: object
+      required:
+      - insumo_id
+      - cantidad
+      - motivo
+      - pin
+      properties:
+        insumo_id:
+          type: integer
+        cantidad:
+          type: number
+          format: double
+          description: 'Distinta de 0. Negativa: consume capas PEPS; positiva: suma a la capa más reciente (D-21).'
+        motivo:
+          type: string
+          enum:
+          - merma
+          - desperdicio
+          - correccion
+        observacion:
+          type: string
+          maxLength: 200
+          nullable: true
+        pin:
+          type: string
+          pattern: ^[0-9]{4,6}$
+          writeOnly: true
+          description: PIN del mismo administrador que ejecuta (D-29).
+    AjusteRegistrado:
+      type: object
+      properties:
+        insumo:
+          type: object
+          properties:
+            id:
+              type: integer
+            nombre:
+              type: string
+            stock_actual:
+              type: number
+              format: double
+            bajo_minimo:
+              type: boolean
+        movimientos:
+          type: array
+          items:
+            $ref: '#/components/schemas/Movimiento'
+        autorizado_por_id:
+          type: integer
+        autorizado_por_nombre:
+          type: string
+    Proveedor:
+      type: object
+      properties:
+        id:
+          type: integer
+        nombre:
+          type: string
+    ProveedorNuevo:
+      type: object
+      required:
+      - nombre
+      properties:
+        nombre:
+          type: string
+          minLength: 3
+          maxLength: 120
+    RecepcionResumen:
+      type: object
+      properties:
+        id:
+          type: integer
+        proveedor_id:
+          type: integer
+        proveedor_nombre:
+          type: string
+        tipo_documento:
+          type: string
+          enum:
+          - factura
+          - remision
+        numero_documento:
+          type: string
+        fecha_recepcion:
+          type: string
+          format: date
+        usuario_nombre:
+          type: string
+        total:
+          type: number
+          format: double
+          multipleOf: 0.01
+    Recepcion:
+      allOf:
+      - $ref: '#/components/schemas/RecepcionResumen'
+      - type: object
+        properties:
+          detalles:
+            type: array
+            items:
+              type: object
+              properties:
+                insumo_id:
+                  type: integer
+                insumo_nombre:
+                  type: string
+                unidad_medida:
+                  type: string
+                cantidad:
+                  type: number
+                  format: double
+                costo_unitario:
+                  type: number
+                importe:
+                  type: number
+                  format: double
+                  multipleOf: 0.01
+    RecepcionNueva:
+      type: object
+      required:
+      - proveedor_id
+      - tipo_documento
+      - numero_documento
+      - fecha_recepcion
+      - detalles
+      properties:
+        proveedor_id:
+          type: integer
+        tipo_documento:
+          type: string
+          enum:
+          - factura
+          - remision
+        numero_documento:
+          type: string
+          maxLength: 30
+        fecha_recepcion:
+          type: string
+          format: date
+          description: No puede ser futura (RF-20).
+        detalles:
+          type: array
+          minItems: 1
+          items:
+            type: object
+            required:
+            - insumo_id
+            - cantidad
+            - costo_unitario
+            properties:
+              insumo_id:
+                type: integer
+              cantidad:
+                type: number
+                format: double
+                exclusiveMinimum: true
+                minimum: 0
+              costo_unitario:
+                type: number
+                minimum: 0
+    TurnoResumen:
+      type: object
+      properties:
+        id:
+          type: integer
+        cajero_id:
+          type: integer
+        cajero_nombre:
+          type: string
+        fecha:
+          type: string
+          format: date
+        turno:
+          type: string
+          enum:
+          - manana
+          - tarde
+          - noche
+        estado:
+          type: string
+          enum:
+          - abierto
+          - cuadrado
+          - observado
+          - conciliado
+        abierto_en:
+          type: string
+          format: date-time
+          example: '2026-11-10T12:45:00-05:00'
+        cerrado_en:
+          type: string
+          format: date-time
+          example: '2026-11-10T12:45:00-05:00'
+          nullable: true
+    Turno:
+      allOf:
+      - $ref: '#/components/schemas/TurnoResumen'
+      - type: object
+        description: 'Visibilidad según D-31: el cajero no recibe resumen_por_metodo con el turno abierto ni monto_esperado
+          nunca.'
+        properties:
+          fondo_inicial:
+            type: number
+            format: double
+            multipleOf: 0.01
+          pagos:
+            type: array
+            items:
+              type: object
+              properties:
+                id:
+                  type: integer
+                cuenta_id:
+                  type: integer
+                metodo:
+                  type: string
+                  enum:
+                  - efectivo
+                  - tarjeta
+                  - transferencia_qr
+                monto:
+                  type: number
+                  format: double
+                  multipleOf: 0.01
+                propina:
+                  type: number
+                  format: double
+                  multipleOf: 0.01
+                referencia:
+                  type: string
+                  nullable: true
+          resumen_por_metodo:
+            type: array
+            items:
+              type: object
+              properties:
+                metodo_pago:
+                  type: string
+                  enum:
+                  - efectivo
+                  - tarjeta
+                  - transferencia_qr
+                cantidad_pagos:
+                  type: integer
+                total:
+                  type: number
+                  format: double
+                  multipleOf: 0.01
+          arqueos:
+            type: array
+            items:
+              type: object
+              properties:
+                metodo_pago:
+                  type: string
+                  enum:
+                  - efectivo
+                  - tarjeta
+                  - transferencia_qr
+                monto_declarado:
+                  type: number
+                  format: double
+                  multipleOf: 0.01
+                monto_esperado:
+                  type: number
+                  format: double
+                  multipleOf: 0.01
+                  description: Solo para el administrador.
+                diferencia:
+                  type: number
+                  format: double
+                  multipleOf: 0.01
+          conciliado_por_nombre:
+            type: string
+            nullable: true
+          observacion_conciliacion:
+            type: string
+            nullable: true
+          mensaje:
+            type: string
+            description: Solo en la respuesta del cierre.
+    TurnoNuevo:
+      type: object
+      required:
+      - turno
+      - fondo_inicial
+      properties:
+        turno:
+          type: string
+          enum:
+          - manana
+          - tarde
+          - noche
+        fondo_inicial:
+          type: number
+          format: double
+          multipleOf: 0.01
+          minimum: 0
+    CierreCiego:
+      type: object
+      required:
+      - arqueos
+      properties:
+        arqueos:
+          type: array
+          minItems: 3
+          maxItems: 3
+          items:
+            type: object
+            required:
+            - metodo_pago
+            - monto_declarado
+            properties:
+              metodo_pago:
+                type: string
+                enum:
+                - efectivo
+                - tarjeta
+                - transferencia_qr
+              monto_declarado:
+                type: number
+                format: double
+                multipleOf: 0.01
+                minimum: 0
+    Conciliacion:
+      type: object
+      required:
+      - estado
+      - observacion_conciliacion
+      properties:
+        estado:
+          type: string
+          enum:
+          - conciliado
+        observacion_conciliacion:
+          type: string
+          minLength: 5
+          maxLength: 300
+    Reserva:
+      type: object
+      properties:
+        id:
+          type: integer
+        nombre_cliente:
+          type: string
+        telefono_cliente:
+          type: string
+        numero_personas:
+          type: integer
+        fecha:
+          type: string
+          format: date
+        hora:
+          type: string
+          pattern: ^([01][0-9]|2[0-3]):[0-5][0-9]$
+          example: '19:30'
+        mesa_id:
+          type: integer
+          nullable: true
+        mesa_numero:
+          type: integer
+          nullable: true
+        estado:
+          type: string
+          enum:
+          - confirmada
+          - atendida
+          - no_show
+          - cancelada
+        checkin_en:
+          type: string
+          format: date-time
+          example: '2026-11-10T12:45:00-05:00'
+          nullable: true
+        registrado_por_nombre:
+          type: string
+    ReservaNueva:
+      type: object
+      required:
+      - nombre_cliente
+      - telefono_cliente
+      - numero_personas
+      - fecha
+      - hora
+      properties:
+        nombre_cliente:
+          type: string
+          minLength: 3
+          maxLength: 100
+        telefono_cliente:
+          type: string
+          pattern: ^[0-9 -]{7,15}$
+        numero_personas:
+          type: integer
+          minimum: 1
+        fecha:
+          type: string
+          format: date
+          description: No puede ser anterior a hoy.
+        hora:
+          type: string
+          pattern: ^([01][0-9]|2[0-3]):[0-5][0-9]$
+          example: '19:30'
+        mesa_id:
+          type: integer
+          nullable: true
+    ReservaCambio:
+      type: object
+      minProperties: 1
+      description: 'E-43: mesa_id. E-44: estado atendida (check-in). E-45: cancelada. E-46: no_show (pasados 15
+        min).'
+      properties:
+        mesa_id:
+          type: integer
+        estado:
+          type: string
+          enum:
+          - atendida
+          - cancelada
+          - no_show
+    Auditoria:
+      type: object
+      properties:
+        id:
+          type: integer
+        fecha_hora:
+          type: string
+          format: date-time
+          example: '2026-11-10T12:45:00-05:00'
+        usuario_id:
+          type: integer
+          nullable: true
+        usuario_nombre:
+          type: string
+          nullable: true
+        rol_nombre:
+          type: string
+          nullable: true
+        operacion:
+          type: string
+        entidad:
+          type: string
+          nullable: true
+        registro_id:
+          type: integer
+          nullable: true
+        resultado:
+          type: string
+          enum:
+          - exito
+          - fallo
+        autorizado_por_nombre:
+          type: string
+          nullable: true
+        detalle:
+          type: string
+          nullable: true

@@ -1,0 +1,103 @@
+### =====================================================================
+### RestaurantFlow – Pruebas de la API simulada (REST Client de VS Code)
+### Requisito: JSON Server en ejecución →  cd mock-api  y  npx json-server db.json
+### Haga clic en "Send Request" sobre cada petición.
+### Para volver a los datos iniciales: detenga JSON Server (Ctrl+C),
+### copie db.inicial.json sobre db.json y vuelva a iniciarlo.
+### =====================================================================
+
+@base = http://localhost:3000
+
+### 1. Listar mesas (E-07)
+GET {{base}}/mesas
+
+### 2. Mesas libres (E-07 con filtro)
+GET {{base}}/mesas?estado=libre
+
+### 3. Carta: productos de fondo (E-10)
+GET {{base}}/productos?categoria=fondos
+
+### 4. Pedidos abiertos (E-11)
+GET {{base}}/pedidos?estado=abierto
+
+### 5. Productos de un pedido (E-12, detalle)
+GET {{base}}/detalles-pedido?pedido_id=ped-1
+
+### 6. Pantalla de cocina: productos en preparación (E-21)
+GET {{base}}/detalles-pedido?estado=en_preparacion
+
+### 7. Registrar un pedido en la mesa 1, libre (E-13)
+### En el prototipo, la capa de servicios crea además las líneas y la cuenta.
+POST {{base}}/pedidos
+Content-Type: application/json
+
+{
+  "mesa_id": "mesa-1",
+  "mesero_id": "usr-4",
+  "estado": "abierto",
+  "enviado_en": null,
+  "cerrado_en": null,
+  "creado_en": "2026-11-10T13:00:00-05:00"
+}
+
+### 8. Marcar un producto como listo (E-22)
+PATCH {{base}}/detalles-pedido/det-3
+Content-Type: application/json
+
+{ "estado": "listo", "listo_en": "2026-11-10T13:05:00-05:00" }
+
+### 9. Cuenta de un pedido (E-25)
+GET {{base}}/cuentas?pedido_id=ped-1
+
+### 10. Pagos de una cuenta (E-25)
+GET {{base}}/pagos?cuenta_id=cta-1
+
+### 11. Insumos (E-28)
+GET {{base}}/insumos
+
+### 12. Historial de un insumo (E-29)
+GET {{base}}/movimientos-inventario?insumo_id=ins-6
+
+### 13. Recepciones de un proveedor (E-33)
+GET {{base}}/recepciones?proveedor_id=prov-1
+
+### 14. Turno abierto de cajero1 (E-36)
+GET {{base}}/turnos-caja?cajero_id=usr-2&estado=abierto
+
+### 15. Reservas confirmadas (E-41)
+GET {{base}}/reservas?estado=confirmada
+
+### 16. Reservas de una mesa en una fecha (base de la regla RESERVA_CONFLICTO)
+GET {{base}}/reservas?mesa_id=mesa-4&fecha=2026-11-10&estado=confirmada
+
+### 17. Registrar una reserva (E-42) → debe responder 201 Created
+POST {{base}}/reservas
+Content-Type: application/json
+
+{
+  "nombre_cliente": "Jorge Ramírez",
+  "telefono_cliente": "912-345-678",
+  "numero_personas": 2,
+  "fecha": "2026-11-20",
+  "hora": "19:30",
+  "mesa_id": "mesa-5",
+  "estado": "confirmada",
+  "registrado_por_id": "usr-4",
+  "checkin_en": null,
+  "creado_en": "2026-11-10T13:10:00-05:00"
+}
+
+### 18. Cancelar una reserva (E-45)
+PATCH {{base}}/reservas/res-2
+Content-Type: application/json
+
+{ "estado": "cancelada" }
+
+### 19. Usuarios: no contienen contraseñas ni PIN (E-04)
+GET {{base}}/usuarios
+
+### 20. Auditoría: eventos con resultado fallo (E-47)
+GET {{base}}/auditoria?resultado=fallo
+
+### 21. Registro inexistente → 404 Not Found
+GET {{base}}/pedidos/ped-999
